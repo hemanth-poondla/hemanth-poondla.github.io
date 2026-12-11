@@ -32,7 +32,7 @@ export function scrollToTarget(target: string | number | HTMLElement, opts: { im
   const instant = opts.immediate || prefersReduced();
   const offset = isTop || typeof dest === "number" ? 0 : -84;
   if (lenis) {
-    lenis.scrollTo(dest, { offset, duration: 1.4, immediate: instant });
+    lenis.scrollTo(dest, { offset, duration: 1.0, immediate: instant });
   } else {
     const top = typeof dest === "number" ? dest : dest.getBoundingClientRect().top + window.scrollY + offset;
     window.scrollTo({ top, behavior: instant ? "auto" : "smooth" });
@@ -48,7 +48,7 @@ export function SmoothScroll() {
     const reduced = prefersReduced();
     let instance: Lenis | null = null;
     if (!reduced) {
-      instance = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.95, allowNestedScroll: true });
+      instance = new Lenis({ autoRaf: true, lerp: 0.14, wheelMultiplier: 0.95, allowNestedScroll: true });
       lenis = instance;
       instance.on("scroll", emit);
     } else {

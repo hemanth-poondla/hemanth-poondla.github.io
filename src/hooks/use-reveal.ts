@@ -12,7 +12,7 @@ export function useReveal() {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.12 },
+      { threshold: 0.05, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

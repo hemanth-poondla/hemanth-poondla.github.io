@@ -3,5 +3,6 @@ import App from "./App.tsx";
 import "./index.css";
 import "./styles/home.css";
 import "./styles/pages.css";
+import "./styles/fx.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

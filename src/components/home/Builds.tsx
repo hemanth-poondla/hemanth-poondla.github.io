@@ -1,70 +1,73 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { builds, type Build } from "@/data/builds";
 import { ProjectModal } from "./ProjectModal";
 
-/** The colour-blocked artwork on each card. Colours come from the active theme. */
-function TileArt({ k }: { k: Build["key"] }) {
-  if (k === "finx")
+const GARMENT = "fx-garm fx-center";
+
+/** The artwork on each card. Colours come from the active theme tokens. */
+function CardArt({ b, index }: { b: Build; index: number }) {
+  const bar = b.bar;
+  const foot = b.chips.join(" → ");
+  const label = <span className="fx-cap t">{bar}</span>;
+  const caption = <p className="fx-cap foot">{foot}</p>;
+
+  if (b.key === "finx")
     return (
-      <div className="tile-art tile-art-finx">
-        <div className="tile-big">₹ 42,810</div>
-        <div className="tile-sub">MONTHLY SPEND · 12% BELOW LAST MONTH</div>
-        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 55 L40 46 L80 52 L120 30 L160 36 L200 18 L240 24 L300 6" fill="none" stroke="currentColor" strokeWidth="2" />
-          <path d="M0 55 L40 46 L80 52 L120 30 L160 36 L200 18 L240 24 L300 6 L300 70 L0 70Z" fill="currentColor" opacity=".08" />
+      <div className="fx-art2 dark">
+        <div style={{ display: "flex", justifyContent: "space-between" }}>{label}<span className="fx-cap t">0{index + 1}—05</span></div>
+        <p className="fx-amt">₹ 48,210<small>THIS MONTH</small></p>
+        <div className="fx-bars"><span /><span /><span /></div>
+        {caption}
+      </div>
+    );
+  if (b.key === "settle")
+    return (
+      <div className="fx-art2 card fx-center">
+        <span className="fx-cap t" style={{ position: "absolute", left: 16, top: 16 }}>{bar}</span>
+        <div className="fx-abc"><span className="n">A</span><i /><span className="n">B</span><i /><span className="n f">C</span></div>
+        {caption}
+      </div>
+    );
+  if (b.key === "myway")
+    return (
+      <div className="fx-art2 tint">
+        <span className="fx-cap t">{bar}</span>
+        <svg className="fx-myw" viewBox="0 0 400 180" aria-hidden="true">
+          <path d="M10 150 C90 60 150 170 220 90 S330 30 390 60" fill="none" className="fx-dash" stroke="var(--fx-afg)" strokeWidth="1.5" />
+          <circle cx="220" cy="90" r="9" fill="var(--fx-primary)" stroke="var(--fx-card)" strokeWidth="3" />
+          <circle cx="80" cy="104" r="4" fill="var(--fx-afg)" /><circle cx="340" cy="42" r="4" fill="var(--fx-afg)" />
         </svg>
+        {caption}
       </div>
     );
-  if (k === "settle")
+  if (b.key === "trip")
     return (
-      <div className="tile-art tile-art-settle">
-        <div className="ledger-row"><span>Aanya paid</span><b>+ ₹1,200</b></div>
-        <div className="ledger-row"><span>Rohan owes</span><b>− ₹800</b></div>
-        <div className="ledger-row done"><span>Net balance</span><b>SETTLED ✓</b></div>
-      </div>
-    );
-  if (k === "myway")
-    return (
-      <div className="tile-art tile-art-myway">
-        <svg viewBox="0 0 300 120" aria-hidden="true">
-          <path d="M-10 90 C60 10 130 120 200 50 S280 20 310 30" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" />
-          <circle cx="200" cy="50" r="7" fill="var(--orange)" stroke="var(--panel)" strokeWidth="3" />
-          <circle cx="60" cy="48" r="4" fill="currentColor" opacity=".5" />
-          <circle cx="262" cy="26" r="4" fill="currentColor" opacity=".5" />
-        </svg>
-        <div className="tile-sub">81 PLACES · 6 COUNTRIES</div>
-      </div>
-    );
-  if (k === "trip")
-    return (
-      <div className="tile-art tile-art-trip">
-        <div className="tile-sub">DAY 03 · 27°C · CLEAR</div>
-        <div className="tile-big">5 stops</div>
-        <div className="tile-sub">₹ 18,400 OF ₹ 22,000 BUDGET</div>
+      <div className="fx-art2 dark fx-center">
+        <span className="fx-cap t" style={{ position: "absolute", left: 16, top: 16 }}>{bar}</span>
+        <div className="fx-flow">
+          <span>BRIEF</span><i /><span>RESEARCH</span><i /><span className="o">OPTIMISE</span><i /><span className="g">PLAN ✓</span>
+        </div>
+        <p className="fx-cap foot">Preferences + budget + group decisions</p>
       </div>
     );
   return (
-    <div className="tile-art tile-art-wardrobe">
-      <span className="garment" /><span className="garment g2" /><span className="garment g3" />
+    <div className={"fx-art2 card " + GARMENT}>
+      <span className="fx-cap t" style={{ position: "absolute", left: 16, top: 16 }}>{bar}</span>
+      <span style={{ height: 120, width: 60, background: "var(--fx-fg)" }} />
+      <span style={{ height: 136, width: 64, background: "var(--fx-primary)" }} />
+      <span style={{ height: 120, width: 60, background: "var(--fx-muted)" }} />
+      {caption}
     </div>
   );
 }
 
 export function Builds() {
   const railRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(1);
   const [open, setOpen] = useState<Build | null>(null);
   const drag = useRef({ down: false, x: 0, start: 0, moved: false, v: 0, lastX: 0, raf: 0 });
 
   const cardWidth = () => (railRef.current?.firstElementChild as HTMLElement | undefined)?.offsetWidth ?? 480;
-  const move = (dir: number) => railRef.current?.scrollBy({ left: dir * (cardWidth() + 30), behavior: "smooth" });
-
-  const onScroll = useCallback(() => {
-    const r = railRef.current;
-    if (!r) return;
-    const p = Math.min(builds.length, Math.max(1, Math.round(r.scrollLeft / (cardWidth() + 30)) + 1));
-    setPosition((prev) => (prev === p ? prev : p));
-  }, []);
+  const move = (dir: number) => railRef.current?.scrollBy({ left: dir * (cardWidth() + 32), behavior: "smooth" });
 
   useEffect(() => () => cancelAnimationFrame(drag.current.raf), []);
 
@@ -109,28 +112,31 @@ export function Builds() {
   };
 
   return (
-    <section className="builds" id="builds">
-      <div className="wrap">
-        <div className="builds-top">
+    <section className="fx fx-builds" id="builds">
+      <div className="fx-wrap">
+        <div className="fx-bhead reveal">
           <div>
-            <div className="eyebrow">02 / Five product routes</div>
-            <h2 className="section-title">Different problems.<br /><span className="orange">Distinct systems.</span></h2>
-            <p className="section-intro">Every product starts with a real-world mess — inboxes, shared expenses, travel knowledge, group constraints or a crowded wardrobe — and turns it into a useful experience.</p>
+            <p className="fx-label fx-eyebrow">02 / Five product routes</p>
+            <h2 className="fx-h2">Different problems.<br /><span className="p">Distinct systems.</span></h2>
           </div>
-          <div className="builds-controls">
-            <span className="builds-count" aria-live="polite">{String(position).padStart(2, "0")} — {String(builds.length).padStart(2, "0")}</span>
-            <button className="rail-btn" onClick={() => move(-1)} aria-label="Scroll projects left">←</button>
-            <button className="rail-btn" onClick={() => move(1)} aria-label="Scroll projects right">→</button>
+          <div className="fx-bside">
+            <p>Every product starts with a real-world mess — inboxes, shared expenses, travel knowledge, group constraints or a crowded wardrobe — and turns it into a useful experience.</p>
+            <div className="fx-arrows">
+              <button type="button" onClick={() => move(-1)} aria-label="Scroll projects left">←</button>
+              <button type="button" onClick={() => move(1)} aria-label="Scroll projects right">→</button>
+            </div>
           </div>
         </div>
-        <div className="manifest-meta"><span>Five builds / five data journeys</span><span>Drag sideways · open a case study <b>↔</b></span></div>
+        <div className="fx-manifest fx-label">
+          <span>Manifest / five builds · five data journeys</span>
+          <span>Drag sideways · open a case study <b>↔</b></span>
+        </div>
         <div
-          className="project-rail"
+          className="fx-rail"
           ref={railRef}
           tabIndex={0}
           role="region"
           aria-label="Horizontally scrollable project list"
-          onScroll={onScroll}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
@@ -142,27 +148,14 @@ export function Builds() {
             }
           }}
         >
-          {builds.map((b) => (
-            <article className="project" key={b.key} data-project={b.key}>
-              <button
-                className="project-open"
-                aria-label={`Open ${b.title} case study`}
-                onClick={() => !drag.current.moved && setOpen(b)}
-              />
-              <div className="project-num">{b.num}</div>
-              <div className={`project-visual tile tile-${b.key}`}>
-                <div className="mock-bar"><span>{b.bar}</span><span>0{builds.indexOf(b) + 1}—05</span></div>
-                <TileArt k={b.key} />
-                <div className="tile-chips">
-                  {b.chips.map((c, i) => (
-                    <span key={c} className="tile-chip-wrap">{i > 0 && <i>→</i>}<span>{c}</span></span>
-                  ))}
-                </div>
-                <div className="tile-caption">{b.caption}</div>
-              </div>
+          {builds.map((b, i) => (
+            <article className="fx-card" key={b.key} data-project={b.key}>
+              <button className="fx-open" aria-label={`Open ${b.title} case study`} onClick={() => !drag.current.moved && setOpen(b)} />
+              <p className="fx-label fx-num">{b.num}</p>
+              <CardArt b={b} index={i} />
               <h3>{b.title}</h3>
-              <p>{b.blurb}</p>
-              <div className="project-foot"><span>{b.foot}</span><span>Open the route ↗</span></div>
+              <p className="d">{b.blurb}</p>
+              <div className="fx-cfoot fx-cap"><span>{b.foot}</span><span className="fx-label">Open the route ↗</span></div>
             </article>
           ))}
         </div>
@@ -171,3 +164,4 @@ export function Builds() {
     </section>
   );
 }
+

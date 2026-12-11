@@ -2,20 +2,21 @@ import { Layout } from "@/components/layout/Layout";
 import { TravelMap } from "@/components/TravelMap";
 import { places, countries } from "@/components/travelPlaces";
 import { useReveal } from "@/hooks/use-reveal";
+import { ChessIcon, CricketIcon, MusicIcon, TravelIcon, BookIcon, TrophyIcon, CrownIcon, StarIcon } from "@/components/icons/LifeIcons";
 import profileImage from "@/assets/profile.webp";
 
 const achievements = [
-  { title: "Rank 1 Performer", desc: "Top rank two consecutive years at Temenos" },
-  { title: "Chess Champion", desc: "Won the office-level competition twice" },
-  { title: "HackerRank Stars", desc: "Silver 3★ Problem Solving, 4★ Python" },
+  { icon: <TrophyIcon />, title: "Rank 1 Performer", desc: "Top rank two consecutive years at Temenos" },
+  { icon: <CrownIcon />, title: "Chess Champion", desc: "Won the office-level competition twice" },
+  { icon: <StarIcon />, title: "HackerRank Stars", desc: "Silver 3★ Problem Solving, 4★ Python" },
 ];
 
 const interests = [
-  { emoji: "♟️", title: "Chess", desc: "Elite league player. Strategy is my playground." },
-  { emoji: "🏏", title: "Cricket", desc: "Former college captain. Weekend warrior." },
-  { emoji: "🎵", title: "Music", desc: "Diverse genres keep me in the zone." },
-  { emoji: "✈️", title: "Travel", desc: `${places.length} places across ${countries.length} countries.` },
-  { emoji: "📚", title: "Philosophy", desc: "Traditional values, modern perspective." },
+  { icon: <ChessIcon />, title: "Chess", desc: "Elite league player. Strategy is my playground." },
+  { icon: <CricketIcon />, title: "Cricket", desc: "Former college captain. Weekend warrior." },
+  { icon: <MusicIcon />, title: "Music", desc: "Diverse genres keep me in the zone." },
+  { icon: <TravelIcon />, title: "Travel", desc: `${places.length} places across ${countries.length} countries.` },
+  { icon: <BookIcon />, title: "Philosophy", desc: "Traditional values, modern perspective." },
 ];
 
 const lessons = [
@@ -57,7 +58,7 @@ const About = () => {
           <div className="pg-head"><div><div className="eyebrow">01 / Recognition</div><h2>Small wins that stuck.</h2></div></div>
           <div className="cell-grid c3">
             {achievements.map((a, i) => (
-              <div key={a.title} className="cell"><span className="n">0{i + 1}</span><h3>{a.title}</h3><p>{a.desc}</p></div>
+              <div key={a.title} className="cell"><span className="n">0{i + 1}</span><span className="em">{a.icon}</span><h3>{a.title}</h3><p>{a.desc}</p></div>
             ))}
           </div>
         </section>
@@ -66,7 +67,7 @@ const About = () => {
           <div className="pg-head"><div><div className="eyebrow">02 / Beyond code</div><h2>What keeps me going.</h2></div><p>Life is more than just work.</p></div>
           <div className="cell-grid c5">
             {interests.map((i) => (
-              <div key={i.title} className="cell"><span className="em">{i.emoji}</span><h3>{i.title}</h3><p>{i.desc}</p></div>
+              <div key={i.title} className="cell"><span className="em">{i.icon}</span><h3>{i.title}</h3><p>{i.desc}</p></div>
             ))}
           </div>
         </section>

@@ -53,14 +53,14 @@ export function AnimatedRoutes() {
   const t = reduce ? 0 : 1;
   return (
     <>
-      <Header onOpenPalette={() => setPaletteOpen(true)} />
+      <Header />
       <main id="top" className="app-main">
         <AnimatePresence mode="wait" initial={false} onExitComplete={onExitComplete}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.4 * t, ease: EASE } }}
-            exit={{ opacity: 0, transition: { duration: 0.16 * t, ease: "easeOut" } }}
+            animate={{ opacity: 1, transition: { duration: 0.25 * t, ease: EASE } }}
+            exit={{ opacity: 0, transition: { duration: 0.12 * t, ease: "easeOut" } }}
           >
             <Routes location={location}>
               <Route path="/" element={<Index />} />

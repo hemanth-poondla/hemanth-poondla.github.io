@@ -121,3 +121,7 @@
   .cell:nth-child(even){padding-left:0;border-left:0}
 }
 @media(prefers-reduced-motion:reduce){.about-photo,.cell,.lesson{transition:none}}
+.life-icon{display:block;width:64px;height:64px;color:var(--text);transition:transform .5s var(--ease)}
+.cell .em{display:block;margin:18px 0 6px;font-size:0}
+.cell:hover .life-icon{transform:translateY(-4px) rotate(-4deg)}
+.cell-grid.c3 .life-icon{width:56px;height:56px}

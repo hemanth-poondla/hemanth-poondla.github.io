@@ -133,7 +133,7 @@ export function useJourney() {
       raf = 0;
       const dt = last ? Math.min(48, now - last) : 16;
       last = now;
-      value += (target - value) * (reduced ? 1 : 1 - Math.exp(-dt / 55));
+      value += (target - value) * (reduced ? 1 : 1 - Math.exp(-dt / 38));
       if (Math.abs(target - value) < 0.0004) {
         value = target;
         last = 0;

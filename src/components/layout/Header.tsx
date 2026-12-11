@@ -17,7 +17,7 @@ const swatch: Record<string, string> = {
   terminal: "swatch-terminal",
 };
 
-export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
+export function Header() {
   const { theme, setTheme } = useTheme();
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -81,10 +81,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
       <nav className="nav" aria-label="Main navigation">
         <Link className="brand" to="/" aria-label="Hemanth Poondla home">
           <span className="brand-mark">HP.</span>
-          <span>
-            <span className="brand-name">Hemanth Poondla</span>
-            <span className="brand-sub">Developer · builder · forever curious</span>
-          </span>
+          <span className="brand-name">Hemanth Poondla</span>
         </Link>
         <div className={"hp-nav-links" + (menuOpen ? " mobile-open" : "")} id="navLinks">
           {navItems.map((item) => (
@@ -107,9 +104,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               }}
             >
               <span className="theme-orbit">◐</span>
-              <span className="theme-trigger-label">Theme</span>
               <b>{current.name}</b>
-              <span className="theme-chevron">⌄</span>
             </button>
             <div className="theme-menu" role="group" aria-label="Colour themes">
               {THEMES.map((t) => (
@@ -132,14 +127,8 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               ))}
             </div>
           </div>
-          <button className="palette-btn" onClick={onOpenPalette} aria-label="Open the jump menu (Ctrl or Command K)">
-            ⌘K
-          </button>
-          <span className="nav-status">
-            <i></i> Always up for a good problem
-          </span>
           <Link className="nav-contact" to="/contact">
-            Start a conversation ↗
+            Contact ↗
           </Link>
           <button className="menu-btn" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
             {menuOpen ? "Close ×" : "Menu +"}
