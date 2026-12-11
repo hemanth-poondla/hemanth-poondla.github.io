@@ -92,6 +92,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               {item.name}
             </Link>
           ))}
+          <Link to="/contact" className="nav-mobile-only">Contact</Link>
         </div>
         <div className="nav-right">
           <div className={"theme-picker" + (themeOpen ? " open" : "")} ref={pickerRef}>

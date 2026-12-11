@@ -79,15 +79,17 @@ export function useJourney() {
       const position = clamp(p * count - 0.5, 0, count - 1);
       const from = Math.min(count - 1, Math.floor(position));
       const to = Math.min(count - 1, from + 1);
-      const blend = smooth(0.08, 0.92, position - from);
+      // Outgoing scene fades out first, incoming fades in after, so the two never overlap into a muddle.
+      const t = position - from;
+      const out = 1 - smooth(0.2, 0.5, t);
+      const inc = smooth(0.5, 0.8, t);
       scenes.forEach((scene, i) => {
         let a = 0;
-        if (i === from) a = 1 - blend;
-        if (i === to && to !== from) a = blend;
+        if (i === from) a = out;
+        if (i === to && to !== from) a = inc;
         const s = scene.style;
         s.opacity = a.toFixed(3);
         s.transform = `translate3d(0,${((1 - a) * 15).toFixed(2)}px,0) scale(${(0.985 + a * 0.015).toFixed(4)})`;
-        s.filter = a > 0.995 ? "none" : `blur(${((1 - a) * 5).toFixed(2)}px)`;
         s.pointerEvents = a > 0.55 ? "auto" : "none";
         scene.setAttribute("aria-hidden", String(a < 0.5));
       });
@@ -131,7 +133,7 @@ export function useJourney() {
       raf = 0;
       const dt = last ? Math.min(48, now - last) : 16;
       last = now;
-      value += (target - value) * (reduced ? 1 : 1 - Math.exp(-dt / 140));
+      value += (target - value) * (reduced ? 1 : 1 - Math.exp(-dt / 55));
       if (Math.abs(target - value) < 0.0004) {
         value = target;
         last = 0;

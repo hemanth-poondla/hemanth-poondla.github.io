@@ -58,9 +58,9 @@ export function AnimatedRoutes() {
         <AnimatePresence mode="wait" initial={false} onExitComplete={onExitComplete}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 14 * t }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.55 * t, ease: EASE } }}
-            exit={{ opacity: 0, y: -8 * t, transition: { duration: 0.22 * t, ease: "easeIn" } }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.4 * t, ease: EASE } }}
+            exit={{ opacity: 0, transition: { duration: 0.16 * t, ease: "easeOut" } }}
           >
             <Routes location={location}>
               <Route path="/" element={<Index />} />
