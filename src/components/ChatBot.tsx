@@ -65,16 +65,15 @@ function Avatar({ size = 36 }: { size?: number }) {
       style={{
         width: size,
         height: size,
-        borderRadius: 10,
-        background: "linear-gradient(150deg, var(--accent), #5a4be0)",
+        borderRadius: 0,
+        background: "var(--accent)",
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
-        boxShadow: "0 6px 16px -6px rgba(139,125,255,0.8)",
       }}
     >
-      <span className="mono" style={{ fontSize: size * 0.36, fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }}>HP</span>
+      <span className="mono" style={{ fontSize: size * 0.36, fontWeight: 700, color: "#111310", letterSpacing: "0.02em" }}>HP</span>
     </span>
   );
 }
@@ -200,11 +199,11 @@ export function ChatBot() {
           zIndex: 60,
           width: 54,
           height: 54,
-          borderRadius: 999,
+          borderRadius: 0,
           border: "none",
-          background: isOpen ? "var(--solid)" : "linear-gradient(150deg, var(--accent), #5a4be0)",
-          color: isOpen ? "var(--text)" : "#fff",
-          boxShadow: isOpen ? "var(--shadow)" : "0 16px 40px -12px rgba(139,125,255,0.75)",
+          background: isOpen ? "var(--solid)" : "var(--accent)",
+          color: isOpen ? "var(--text)" : "#111310",
+          boxShadow: isOpen ? "var(--shadow)" : "0 16px 40px -12px color-mix(in srgb,var(--accent) 70%,transparent)",
           cursor: "pointer",
           display: "flex",
           alignItems: "center",
@@ -231,7 +230,7 @@ export function ChatBot() {
             maxWidth: "calc(100vw - 32px)",
             background: "var(--solid)",
             border: "1px solid var(--border)",
-            borderRadius: 20,
+            borderRadius: 0,
             boxShadow: "var(--shadow)",
             overflow: "hidden",
             display: "flex",
@@ -240,11 +239,11 @@ export function ChatBot() {
           }}
         >
           {/* Header */}
-          <div style={{ background: "linear-gradient(160deg, rgba(139,125,255,0.2), transparent)", borderBottom: "1px solid var(--border)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ background: "var(--surface)", borderBottom: "1px solid var(--border)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
             <Avatar size={38} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <h3 style={{ fontFamily: "'Sora', sans-serif", fontSize: 14.5, fontWeight: 600, margin: 0, color: "var(--text)" }}>Ask about Hemanth</h3>
-              <p className="mono" style={{ fontSize: 10.5, color: "var(--mute)", margin: "3px 0 0", display: "flex", alignItems: "center", gap: 6 }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "-0.03em", margin: 0, color: "var(--text)" }}>Ask about Hemanth</h3>
+              <p className="mono" style={{ fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--mute)", margin: "4px 0 0", display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--signal)", animation: "livePulse 2.4s ease-in-out infinite" }} />
                 trained on his real work
               </p>
@@ -255,7 +254,7 @@ export function ChatBot() {
               download="Hemanth_Poondla_Resume.pdf"
               className="mono"
               aria-label="Download Hemanth's résumé (PDF)"
-              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", borderRadius: 999, border: "1px solid var(--border-strong)", background: "rgba(139,125,255,0.1)", color: "var(--accent)", fontSize: 11, fontWeight: 500, textDecoration: "none" }}
+              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", borderRadius: 0, border: "1px solid var(--border-strong)", background: "transparent", color: "var(--accent)", fontSize: 10, letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 500, textDecoration: "none" }}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 21h14" /></svg>
               Résumé
@@ -271,15 +270,13 @@ export function ChatBot() {
                   style={{
                     maxWidth: "80%",
                     padding: "10px 13px",
-                    borderRadius: 14,
+                    borderRadius: 0,
                     fontSize: 13.5,
                     lineHeight: 1.55,
                     whiteSpace: "pre-wrap",
                     background: msg.role === "user" ? "var(--accent)" : "var(--surface2)",
-                    color: msg.role === "user" ? "#fff" : "var(--text)",
-                    borderBottomRightRadius: msg.role === "user" ? 5 : 14,
-                    borderBottomLeftRadius: msg.role === "assistant" ? 5 : 14,
-                    boxShadow: msg.role === "user" ? "0 8px 20px -12px rgba(139,125,255,0.9)" : "none",
+                    color: msg.role === "user" ? "#111310" : "var(--text)",
+                    borderLeft: msg.role === "assistant" ? "2px solid var(--accent)" : "none",
                   }}
                 >
                   {msg.role === "assistant" ? <RichText text={msg.content} /> : msg.content}
@@ -290,7 +287,7 @@ export function ChatBot() {
             {isLoading && (
               <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
                 <Avatar size={26} />
-                <div style={{ background: "var(--surface2)", padding: "12px 14px", borderRadius: 14, borderBottomLeftRadius: 5, display: "flex", gap: 5 }}>
+                <div style={{ background: "var(--surface2)", padding: "12px 14px", borderRadius: 0, borderLeft: "2px solid var(--accent)", display: "flex", gap: 5 }}>
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
@@ -320,9 +317,9 @@ export function ChatBot() {
                       cursor: "pointer",
                       fontSize: 11,
                       padding: "7px 11px",
-                      borderRadius: 999,
+                      borderRadius: 0,
                       border: "1px solid var(--border-strong)",
-                      background: "rgba(139,125,255,0.08)",
+                      background: "transparent",
                       color: "var(--accent)",
                     }}
                   >
@@ -344,13 +341,13 @@ export function ChatBot() {
               onPaste={handlePaste}
               placeholder="Ask anything about his work..."
               disabled={isLoading}
-              style={{ flex: 1, height: 42, padding: "0 14px", background: "var(--field)", border: "1px solid var(--border)", borderRadius: 11, color: "var(--text)", fontSize: 13.5, fontFamily: "'DM Sans', sans-serif", boxSizing: "border-box" }}
+              style={{ flex: 1, height: 42, padding: "0 14px", background: "var(--field)", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text)", fontSize: 13.5, fontFamily: "inherit", boxSizing: "border-box" }}
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send"
-              style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 11, border: "none", background: "var(--accent)", color: "#fff", cursor: isLoading || !input.trim() ? "default" : "pointer", opacity: isLoading || !input.trim() ? 0.55 : 1, display: "flex", alignItems: "center", justifyContent: "center" }}
+              style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 0, border: "none", background: "var(--accent)", color: "#111310", cursor: isLoading || !input.trim() ? "default" : "pointer", opacity: isLoading || !input.trim() ? 0.55 : 1, display: "flex", alignItems: "center", justifyContent: "center" }}
             >
               <Send size={16} />
             </button>

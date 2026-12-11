@@ -21,7 +21,7 @@ export const sceneNotes = [
 
 /** [label, title, copy, state] shown in the telemetry strip. */
 export const telemetryDetails: [string, string, string, string][] = [
-  ["01 / The foundation", "Seven years in banking software", "The same care starts here: understand the contract, the edge cases and the consequences before trusting a model.", "FOUNDATION"],
+  ["01 / The foundation", "Six years in banking software", "The same care starts here: understand the contract, the edge cases and the consequences before trusting a model.", "FOUNDATION"],
   ["02 / The live change", "getCustomerAccounts()", "One API response serves the customer list and nested account views, with separate pagination parameters for each.", "API CONTRACT"],
   ["03 / Team conventions", "Four rules, kept intact", "Filter resets, serverFilter, response totals and UI-only expansion become focused pieces of reusable guidance.", "CHUNKED"],
   ["04 / Searchable memory", "Meaning with its source attached", "The internal assistant stays private. The related Supabase, Postgres and pgvector/HNSW work is visible in Wardrobe.", "INDEXED"],

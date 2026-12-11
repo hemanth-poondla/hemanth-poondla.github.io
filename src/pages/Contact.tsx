@@ -1,12 +1,10 @@
 import { useRef, useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { BookingCard } from "@/components/BookingCard";
+import { useReveal } from "@/hooks/use-reveal";
 import { useToast } from "@/hooks/use-toast";
-import profileImage from "@/assets/profile.webp";
 
 const WEB3FORMS_ACCESS_KEY = "733101df-ea65-4f6f-8e6f-fa0d6a1fa8c0";
-const sora = "'Sora', sans-serif";
-const gradTitle: React.CSSProperties = { background: "var(--title)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
 
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -98,6 +96,7 @@ function TransmitScene({ phase }: { phase: "flight" | "landed" | "static" }) {
 }
 
 const Contact = () => {
+  useReveal();
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [message, setMessage] = useState("");
   const reduced = useRef(prefersReduced());
@@ -159,18 +158,16 @@ const Contact = () => {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="sec" style={{ maxWidth: 960, margin: "0 auto", padding: "60px 32px 28px" }}>
-        <span className="mono" style={{ fontSize: 12, color: "var(--accent)" }}>// open.a.connection</span>
-        <h1 className="page-h1" style={{ fontFamily: sora, fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em", margin: "12px 0 12px", ...gradTitle }}>Let's talk</h1>
-        <p style={{ fontSize: 17, color: "var(--dim)", lineHeight: 1.6, margin: 0, maxWidth: 560 }}>
-          A role, a project, or an idea worth building with GenAI? Send a message — it becomes a point in my inbox's vector space, and I usually reply within a day or two.
-        </p>
-      </section>
+      <div className="wrap">
+        <section className="pg-hero reveal">
+          <div className="eyebrow">Contact / open a connection</div>
+          <h1 className="section-title">Let's build <span className="orange">something.</span></h1>
+          <p className="pg-lede">A role, a project, or an idea worth building with GenAI? Send a message — it becomes a point in my inbox's vector space, and I usually reply within a day or two.</p>
+        </section>
 
-      <section className="contact-grid sec" style={{ maxWidth: 960, margin: "0 auto", padding: "0 32px 72px", display: "grid", gridTemplateColumns: "1.25fr 0.75fr", gap: 40, alignItems: "start" }}>
+        <section className="contact-wrap">
         {/* Form */}
-        <div style={{ position: "relative", overflow: "hidden", border: "1px solid var(--border)", borderRadius: 20, background: "var(--surface)", padding: 30, boxShadow: "var(--shadow)" }}>
+        <div className="cpanel">
           {/* ambient accent glow */}
           <div style={{ position: "absolute", top: -80, right: -60, width: 240, height: 240, borderRadius: "50%", background: "radial-gradient(circle, var(--glow1), transparent 65%)", filter: "blur(30px)", pointerEvents: "none" }} />
 
@@ -192,14 +189,14 @@ const Contact = () => {
               ))}
 
               <TransmitScene phase="landed" />
-              <p style={{ fontFamily: sora, fontSize: 22, fontWeight: 700, margin: "14px 0 8px" }}>Received ✦</p>
+              <p style={{ fontSize: 22, fontWeight: 700, margin: "14px 0 8px" }}>Received ✦</p>
               <p style={{ fontSize: 14.5, color: "var(--dim)", margin: "0 0 22px", lineHeight: 1.6, maxWidth: 380 }}>
                 Your message just landed as a new vector in my inbox. I'll get back to you within a day or two — thanks for reaching out.
               </p>
               <button
                 onClick={() => setStatus("idle")}
                 className="mono"
-                style={{ cursor: "pointer", fontSize: 12.5, padding: "10px 18px", borderRadius: 999, border: "1px solid var(--border-strong)", background: "rgba(139,125,255,0.1)", color: "var(--accent)" }}
+                style={{ cursor: "pointer", fontSize: 12.5, padding: "10px 18px", borderRadius: 999, border: "1px solid var(--border-strong)", background: "color-mix(in srgb,var(--accent) 14%,transparent)", color: "var(--accent)" }}
               >
                 Send another →
               </button>
@@ -234,7 +231,7 @@ const Contact = () => {
                   <textarea name="message" required rows={5} placeholder="Tell me about it…" value={message} onChange={(e) => setMessage(e.target.value)} className="cf-field" style={{ ...fieldStyle, padding: "12px 14px", resize: "none" }} />
                 </div>
 
-                <button type="submit" className="cf-send" style={{ height: 50, border: "none", borderRadius: 12, background: "var(--accent)", color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, boxShadow: "0 12px 30px -14px rgba(139,125,255,0.7)" }}>
+                <button type="submit" className="cf-send" style={{ height: 50, border: "none", borderRadius: 12, background: "var(--accent)", color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, boxShadow: "0 12px 30px -14px color-mix(in srgb,var(--accent) 14%,transparent)" }}>
                   Send message
                   <svg className="cf-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m22 2-7 20-4-9-9-4 20-7Z" /></svg>
                 </button>
@@ -249,42 +246,28 @@ const Contact = () => {
         </div>
 
         {/* Info */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ width: 88, height: 88, borderRadius: "50%", overflow: "hidden", border: "2px solid var(--border-strong)" }}>
-            <img src={profileImage} alt="Hemanth Poondla" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-          </div>
-          <div>
-            <p className="mono" style={{ fontSize: 11, color: "var(--faint)", margin: "0 0 6px" }}>EMAIL</p>
-            <a href="mailto:poondlahemanth1@gmail.com" style={{ fontSize: 15, color: "var(--text)" }}>poondlahemanth1@gmail.com</a>
-          </div>
-          <div>
-            <p className="mono" style={{ fontSize: 11, color: "var(--faint)", margin: "0 0 6px" }}>LOCATION</p>
-            <p style={{ fontSize: 15, margin: 0 }}>Hyderabad, India</p>
-          </div>
-          <div>
-            <p className="mono" style={{ fontSize: 11, color: "var(--faint)", margin: "0 0 10px" }}>SOCIAL</p>
-            <div style={{ display: "flex", gap: 12 }}>
-              <a href="https://github.com/hemanth-poondla" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style={{ width: 44, height: 44, borderRadius: 12, border: "1px solid var(--border)", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text)" }}>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.43 3.44 10.03 8.2 11.66.6.11.82-.27.82-.6v-2.1c-3.34.74-4.04-1.66-4.04-1.66-.55-1.43-1.33-1.8-1.33-1.8-1.08-.76.08-.74.08-.74 1.2.09 1.83 1.26 1.83 1.26 1.07 1.87 2.8 1.33 3.48 1.02.1-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.08 0-1.34.46-2.44 1.23-3.3-.12-.31-.53-1.57.12-3.28 0 0 1-.33 3.3 1.26a11.2 11.2 0 0 1 6 0c2.3-1.6 3.3-1.26 3.3-1.26.65 1.71.24 2.97.12 3.28.77.86 1.23 1.96 1.23 3.3 0 4.72-2.8 5.77-5.48 6.07.43.38.81 1.13.81 2.28v3.38c0 .33.22.72.83.6C20.56 22.32 24 17.72 24 12.3 24 5.5 18.63 0 12 0Z" /></svg>
-              </a>
-              <a href="https://linkedin.com/in/hemanth-poondla" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ width: 44, height: 44, borderRadius: 12, border: "1px solid var(--border)", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text)" }}>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" /></svg>
-              </a>
-              <a href="mailto:poondlahemanth1@gmail.com" aria-label="Email" style={{ width: 44, height: 44, borderRadius: 12, border: "1px solid var(--border)", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text)" }}>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
-              </a>
+        <div className="cinfo">
+          <div className="cinfo-row"><span className="pg-mono">Email</span><a href="mailto:poondlahemanth1@gmail.com">poondlahemanth1@gmail.com</a></div>
+          <div className="cinfo-row"><span className="pg-mono">Location</span><p>Hyderabad, India</p></div>
+          <div className="cinfo-row">
+            <span className="pg-mono">Social</span>
+            <div className="social-row">
+              <a href="https://github.com/hemanth-poondla" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.43 3.44 10.03 8.2 11.66.6.11.82-.27.82-.6v-2.1c-3.34.74-4.04-1.66-4.04-1.66-.55-1.43-1.33-1.8-1.33-1.8-1.08-.76.08-.74.08-.74 1.2.09 1.83 1.26 1.83 1.26 1.07 1.87 2.8 1.33 3.48 1.02.1-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.08 0-1.34.46-2.44 1.23-3.3-.12-.31-.53-1.57.12-3.28 0 0 1-.33 3.3 1.26a11.2 11.2 0 0 1 6 0c2.3-1.6 3.3-1.26 3.3-1.26.65 1.71.24 2.97.12 3.28.77.86 1.23 1.96 1.23 3.3 0 4.72-2.8 5.77-5.48 6.07.43.38.81 1.13.81 2.28v3.38c0 .33.22.72.83.6C20.56 22.32 24 17.72 24 12.3 24 5.5 18.63 0 12 0Z" /></svg></a>
+              <a href="https://linkedin.com/in/hemanth-poondla" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" /></svg></a>
+              <a href="mailto:poondlahemanth1@gmail.com" aria-label="Email"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></a>
             </div>
           </div>
-          <div style={{ paddingTop: 20, borderTop: "1px solid var(--border)" }}>
+          <div className="cinfo-row">
             <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 6 }}>
               <span style={{ width: 8, height: 8, borderRadius: 999, background: "var(--signal)", animation: "livePulse 2.4s ease-in-out infinite" }} />
-              <span style={{ fontSize: 14, fontWeight: 600 }}>Available for work</span>
+              <span style={{ fontSize: 15, fontWeight: 600 }}>Available for work</span>
             </div>
-            <p style={{ fontSize: 13.5, color: "var(--mute)", margin: 0 }}>Open to GenAI engineering roles, remote or Hyderabad.</p>
+            <p style={{ fontSize: 14, color: "var(--muted)" }}>Open to GenAI engineering roles, remote or Hyderabad.</p>
             <BookingCard />
           </div>
         </div>
-      </section>
+        </section>
+      </div>
     </Layout>
   );
 };

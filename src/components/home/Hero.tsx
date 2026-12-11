@@ -6,7 +6,7 @@ export function Hero() {
     <div className="hero-copy">
       <div className="hero-kicker"><span className="kicker-pill">Hello, I'm Hemanth</span><span className="kicker-text">Banking software, AI & things I make</span></div>
       <h1><span className="line">I like making</span><span className="line outline">complicated</span><span className="line"><span className="orange">things</span> work.</span></h1>
-      <p className="hero-desc">For seven years, I worked on banking software at Temenos, where the small details matter. These days, I'm bringing that same care to <strong>AI tools and products of my own.</strong> I like untangling messy problems, making useful things, and figuring out how they hold up once real people use them.</p>
+      <p className="hero-desc">For six years, I worked on banking software at Temenos, where the small details matter. These days, I'm bringing that same care to <strong>AI tools and products of my own.</strong> I like untangling messy problems, making useful things, and figuring out how they hold up once real people use them.</p>
       <div className="hero-cta-row"><a className="btn-primary" href="#journey">Come see how it works <span className="arrow">↘</span></a><a className="text-link" href="#builds">Things I've been making ↗</a></div>
       <div className="hero-foot"><span><b>7</b> years in banking software</span><i className="dot"></i><span><b>5</b> products I have been building</span><i className="dot"></i><span><b>2</b> AI tools at work</span></div>
     </div>
