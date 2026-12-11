@@ -17,19 +17,19 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 /** Accepts the three current ids plus the old "dark"/"light" values saved by earlier versions. */
 function normalise(value: string | null | undefined): Theme {
-  if (value === "paper" || value === "light") return "paper";
+  if (value === "graphite" || value === "dark") return "graphite";
   if (value === "terminal") return "terminal";
-  return "graphite";
+  return "paper";
 }
 
 function readInitialTheme(): Theme {
-  if (typeof document === "undefined") return "graphite";
+  if (typeof document === "undefined") return "paper";
   const attr = document.documentElement.getAttribute("data-theme");
   if (attr) return normalise(attr);
   try {
     return normalise(localStorage.getItem("hp-theme"));
   } catch (e) {
-    return "graphite";
+    return "paper";
   }
 }
 

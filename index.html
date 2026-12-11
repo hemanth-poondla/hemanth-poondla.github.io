@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       (function () {
-        var theme = "graphite";
+        var theme = "paper";
         try {
           var t = localStorage.getItem("hp-theme");
-          if (t === "paper" || t === "light") theme = "paper";
+          if (t === "graphite" || t === "dark") theme = "graphite";
           else if (t === "terminal") theme = "terminal";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
@@ -21,22 +21,22 @@
     <meta name="keywords" content="ai engineer, genai engineer, generative ai, rag, langchain, llm, applied ml, openai api, mcp, model context protocol, mcp server, python, react, typescript" />
     <link rel="canonical" href="https://hemanth-poondla.github.io/" />
 
-    <meta name="theme-color" content="#111310" />
+    <meta name="theme-color" content="#eee9dd" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Share card. Absolute URLs are required — scrapers do not resolve relative
          paths. The file must live in public/, not src/assets/: Vite only emits
          src/assets files that app code imports, so an OG image there would 404.
-         Link previews have no light/dark switching, so og.png (dark) is the one
-         that ships; og-light.png is the alternate — swap the two URLs below to
+         Link previews have no light/dark switching, so og-light.png (paper, the default theme) is the one
+         that ships; og.png (dark) is the alternate — swap the two URLs below to
          use it. -->
     <meta property="og:site_name" content="Hemanth Poondla" />
     <meta property="og:title" content="Hemanth Poondla | AI/GenAI Engineer" />
     <meta property="og:description" content="AI/GenAI Engineer building applied LLM products - RAG, LangChain agents, and OpenAI API integrations - on 6 years of full-stack engineering." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hemanth-poondla.github.io/" />
-    <meta property="og:image" content="https://hemanth-poondla.github.io/og.png" />
+    <meta property="og:image" content="https://hemanth-poondla.github.io/og-light.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
@@ -45,7 +45,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Hemanth Poondla | AI/GenAI Engineer" />
     <meta name="twitter:description" content="Applied AI/GenAI Engineer - RAG, LangChain, and OpenAI API - backed by 6 years shipping products." />
-    <meta name="twitter:image" content="https://hemanth-poondla.github.io/og.png" />
+    <meta name="twitter:image" content="https://hemanth-poondla.github.io/og-light.png" />
     <meta name="twitter:image:alt" content="Hemanth Poondla - AI/GenAI Engineer. OpenAI, LangChain, LangGraph, RAG, MCP, FastAPI. hemanth-poondla.github.io" />
   </head>
 
