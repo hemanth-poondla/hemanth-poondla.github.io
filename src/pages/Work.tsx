@@ -1,6 +1,6 @@
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { useReveal } from "@/hooks/use-reveal";
-
 
 const jobs = [
   {
@@ -8,15 +8,15 @@ const jobs = [
     location: "Hyderabad, India",
     title: "Senior Product Engineer",
     company: "Temenos India Pvt. Ltd.",
-    description: "Leading Supply Chain Finance UX, building internal AI tooling, and mentoring the team.",
-    highlights: ["Shipped an AI code-review tool", "Built a RAG docs assistant", "Top-ranked UX redesign"],
+    description: "Supply Chain Finance UX, internal AI tooling and mentoring.",
     responsibilities: [
-      "Built and rolled out an AI-assisted code review tool (LLM analysis to flag issues and speed up reviews)",
-      "Built a retrieval-based (RAG) documentation assistant for team docs",
-      "Iterated on prompt design and evaluation for internal LLM tooling",
-      "Delivered a unified UX redesign for Supply Chain Finance, top-ranked internally",
-      "Partnered across teams on a corporate origination banking product",
+      "Built an AI code-review tool: an LLM reads each pull-request diff against team conventions and flags issues for the developer to check.",
+      "Built a retrieval-based (RAG) assistant over team documentation.",
+      "Tuned prompts and evaluation for both internal LLM tools.",
+      "Designed the unified UX for Supply Chain Finance, ranked top internally.",
+      "Worked across teams on a corporate origination banking product.",
     ],
+    proof: { label: "See how the code-review tool works", to: "/#journey" },
     tools: ["React", "TypeScript", "LangChain", "OpenAI API", "Tailwind", "Git"],
   },
   {
@@ -24,13 +24,12 @@ const jobs = [
     location: "Hyderabad, India",
     title: "Software Development Engineer",
     company: "Temenos India Pvt. Ltd.",
-    description: "Led Trade Finance features across a Corporate Banking application.",
-    highlights: ["Mentored 4 developers", "Built the Trade Finance suite", "Modularized a Retail Banking app"],
+    description: "Trade Finance features in a Corporate Banking application.",
     responsibilities: [
-      "Built Import LC, Export LC, Issued/Received Guarantees and Collections",
-      "Mentored and trained 4 new developers to full role competency",
-      "Modularized a large Retail Banking app into smaller micro-apps",
-      "Built out Payments Module features",
+      "Built Import LC, Export LC, Issued and Received Guarantees, and Collections.",
+      "Trained 4 new developers until they could own work independently.",
+      "Split a large Retail Banking app into smaller micro-apps.",
+      "Built features in the Payments module.",
     ],
     tools: ["React", "JavaScript", "REST APIs", "Git", "Jenkins"],
   },
@@ -39,12 +38,11 @@ const jobs = [
     location: "Hyderabad, India",
     title: "Associate Software Development Engineer",
     company: "Kony India Pvt. Ltd.",
-    description: "Contributed to Online and Mobile Banking modules.",
-    highlights: ["Owned User Management & FX UI", "Cut costs on legacy codebases"],
+    description: "Online and Mobile Banking modules.",
     responsibilities: [
-      "Owned UI development for User Management and Foreign Exchange modules",
-      "Delivered feature builds and critical bug fixes",
-      "Cut operating costs by revising and modularizing legacy codebases",
+      "Owned the UI for User Management and Foreign Exchange.",
+      "Shipped features and critical bug fixes.",
+      "Lowered operating costs by modularising legacy codebases.",
     ],
     tools: ["JavaScript", "HTML5", "CSS3", "REST APIs"],
   },
@@ -56,12 +54,12 @@ const Work = () => {
     <Layout>
       <div className="wrap">
         <section className="pg-hero reveal">
-          <div className="eyebrow">Career / 2019 — now</div>
-          <h1 className="section-title">Six years of <span className="orange">banking-grade</span> engineering.</h1>
-          <p className="pg-lede">From Trade Finance to Supply Chain UX, now applying that production discipline to GenAI.</p>
+          <div className="eyebrow">Work</div>
+          <h1 className="section-title">Six years in banking software.</h1>
+          <p className="pg-lede">Trade Finance, Payments and Supply Chain UX at Temenos and Kony, and lately internal AI tools.</p>
           <div className="pg-actions">
             <a className="pg-btn solid" href="/resume.pdf" download="Hemanth_Poondla_Resume.pdf">Download résumé <span>↓</span></a>
-            <a className="pg-btn" href="/projects">See the products <span>→</span></a>
+            <Link className="pg-btn" to="/projects">See my products <span>→</span></Link>
           </div>
         </section>
 
@@ -76,8 +74,8 @@ const Work = () => {
               <div className="job-main">
                 <h3>{j.title}</h3>
                 <p>{j.description}</p>
-                <div className="job-hl">{j.highlights.map((h) => <span key={h}>{h}</span>)}</div>
                 <ul className="job-list">{j.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
+                {j.proof && <Link className="job-proof" to={j.proof.to}>{j.proof.label} →</Link>}
                 <div className="tag-row">{j.tools.map((t) => <b key={t}>{t}</b>)}</div>
               </div>
             </article>
@@ -86,10 +84,10 @@ const Work = () => {
 
         <section className="pg-sec reveal">
           <div className="job" style={{ padding: 0, border: 0 }}>
-            <div className="job-meta"><div className="job-year">2016 — 2020</div><div className="job-co">Education</div></div>
+            <div className="job-meta"><div className="job-year">2016 - 2020</div><div className="job-co">Education</div></div>
             <div className="job-main">
-              <h3>B.Tech, Computer Science &amp; Engineering</h3>
-              <p>Keshav Memorial Institute of Technology, Hyderabad · CGPA 7.8</p>
+              <h3>B.Tech, Computer Science and Engineering</h3>
+              <p>Keshav Memorial Institute of Technology, Hyderabad. CGPA 7.8.</p>
             </div>
           </div>
         </section>

@@ -14,7 +14,7 @@ function CardArt({ b, index }: { b: Build; index: number }) {
   if (b.key === "finx")
     return (
       <div className="fx-art2 dark">
-        <div style={{ display: "flex", justifyContent: "space-between" }}>{label}<span className="fx-cap t">0{index + 1}—05</span></div>
+        <div style={{ display: "flex", justifyContent: "space-between" }}>{label}<span className="fx-cap t">{`0${index + 1} of 05`}</span></div>
         <p className="fx-amt">₹ 48,210<small>THIS MONTH</small></p>
         <div className="fx-bars"><span /><span /><span /></div>
         {caption}
@@ -116,11 +116,11 @@ export function Builds() {
       <div className="fx-wrap">
         <div className="fx-bhead reveal">
           <div>
-            <p className="fx-label fx-eyebrow">02 / Five product routes</p>
-            <h2 className="fx-h2">Different problems.<br /><span className="p">Distinct systems.</span></h2>
+            <p className="fx-label fx-eyebrow">Products</p>
+            <h2 className="fx-h2">Five products,<br />five problems.</h2>
           </div>
           <div className="fx-bside">
-            <p>Every product starts with a real-world mess — inboxes, shared expenses, travel knowledge, group constraints or a crowded wardrobe — and turns it into a useful experience.</p>
+            <p>Each one started with something that annoyed me: messy inboxes, shared expenses, scattered travel notes, group plans and a crowded wardrobe.</p>
             <div className="fx-arrows">
               <button type="button" onClick={() => move(-1)} aria-label="Scroll projects left">←</button>
               <button type="button" onClick={() => move(1)} aria-label="Scroll projects right">→</button>
@@ -128,8 +128,8 @@ export function Builds() {
           </div>
         </div>
         <div className="fx-manifest fx-label">
-          <span>Manifest / five builds · five data journeys</span>
-          <span>Drag sideways · open a case study <b>↔</b></span>
+          <span>Drag sideways or use the arrows</span>
+          <span>Open a card for the details</span>
         </div>
         <div
           className="fx-rail"

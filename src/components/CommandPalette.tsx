@@ -4,16 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { startScroll, stopScroll } from "@/components/SmoothScroll";
 
 const items = [
-  { label: "01 / Follow the data route", to: "/#journey" },
-  { label: "02 / Products and builds", to: "/#builds" },
-  { label: "03 / Engineering workbench", to: "/#lab" },
-  { label: "04 / Career arc", to: "/#trajectory" },
-  { label: "05 / Reliability principles", to: "/#proof" },
-  { label: "06 / Beyond the system", to: "/#beyond" },
-  { label: "Page / Work", to: "/work" },
-  { label: "Page / Projects", to: "/projects" },
-  { label: "Page / About", to: "/about" },
-  { label: "Page / Start a conversation", to: "/contact" },
+  { label: "Home", to: "/" },
+  { label: "The code-review walkthrough", to: "/#journey" },
+  { label: "Things I have built", to: "/#builds" },
+  { label: "Work", to: "/work" },
+  { label: "Projects", to: "/projects" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {

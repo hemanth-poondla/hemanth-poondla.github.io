@@ -4,11 +4,10 @@ import { THEMES, useTheme } from "@/contexts/ThemeContext";
 import { onScroll } from "@/components/SmoothScroll";
 
 const navItems = [
-  { name: "The route", to: "/#journey", section: "journey" },
-  { name: "Things I make", to: "/#builds", section: "builds" },
-  { name: "Work", to: "/work", section: "" },
-  { name: "Projects", to: "/projects", section: "" },
-  { name: "About", to: "/about", section: "" },
+  { name: "Work", to: "/work" },
+  { name: "Projects", to: "/projects" },
+  { name: "About", to: "/about" },
+  { name: "Contact", to: "/contact" },
 ];
 
 const swatch: Record<string, string> = {
@@ -22,37 +21,26 @@ export function Header() {
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
-  const [section, setSection] = useState("");
+  const [hidden, setHidden] = useState(false);
   const pickerRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const lastY = useRef(0);
 
-  // Page progress: a transform on one element, fed by the shared scroll stream.
+  // Page progress and hide-on-scroll-down, both fed by the shared scroll stream.
   useEffect(
     () =>
       onScroll(() => {
+        const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+        const dy = y - lastY.current;
+        if (Math.abs(dy) > 6) {
+          setHidden(dy > 0 && y > 160);
+          lastY.current = y;
+        }
       }),
     [],
   );
-
-  // Which home section is on screen (only meaningful on "/").
-  useEffect(() => {
-    if (pathname !== "/") {
-      setSection("");
-      return;
-    }
-    const ids = ["journey", "builds", "lab", "trajectory", "proof", "beyond"];
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, [pathname]);
 
   useEffect(() => {
     if (!themeOpen) return;
@@ -67,31 +55,46 @@ export function Header() {
     };
   }, [themeOpen]);
 
-  useEffect(() => setMenuOpen(false), [pathname, hash]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setHidden(false);
+  }, [pathname, hash]);
 
-  const isActive = (item: (typeof navItems)[number]) =>
-    item.section ? pathname === "/" && section === item.section : pathname === item.to;
   const current = THEMES.find((t) => t.id === theme)!;
+  const route = pathname === "/" ? "" : pathname.replace("/", "");
+  const known = navItems.some((i) => i.to === pathname);
 
   return (
-    <header className="topbar">
+    <header className={"topbar" + (hidden && !menuOpen ? " is-hidden" : "")}>
       <div className="progress" aria-hidden="true">
         <span ref={progressRef} style={{ width: "100%", transform: "scaleX(0)", transformOrigin: "left" }} />
       </div>
       <nav className="nav" aria-label="Main navigation">
-        <Link className="brand" to="/" aria-label="Hemanth Poondla home">
+        <Link className="brand" to="/" aria-label="Hemanth Poondla, home">
           <span className="brand-mark">HP.</span>
-          <span className="brand-name">Hemanth Poondla</span>
+          <span className="brand-name">{known ? route : "Hemanth Poondla"}</span>
         </Link>
         <div className={"hp-nav-links" + (menuOpen ? " mobile-open" : "")} id="navLinks">
           {navItems.map((item) => (
-            <Link key={item.to} to={item.to} className={isActive(item) ? "active" : ""} aria-current={isActive(item) ? "page" : undefined}>
+            <Link key={item.to} to={item.to} className={pathname === item.to ? "active" : ""} aria-current={pathname === item.to ? "page" : undefined}>
               {item.name}
             </Link>
           ))}
-          <Link to="/contact" className="nav-mobile-only">Contact</Link>
+          <div className="nav-mobile-only nav-themes" role="group" aria-label="Colour themes">
+            {THEMES.map((t) => (
+              <button key={t.id} aria-pressed={t.id === theme} className={t.id === theme ? "active" : ""} onClick={() => setTheme(t.id)}>
+                {t.name}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="nav-right">
+          <button className="nav-ask" onClick={() => window.dispatchEvent(new Event("hp:ask"))}>
+            Ask
+          </button>
+          <button className="palette-icon" aria-label="Open the jump menu" onClick={() => window.dispatchEvent(new Event("hp:palette"))}>
+            ⌘K
+          </button>
           <div className={"theme-picker" + (themeOpen ? " open" : "")} ref={pickerRef}>
             <button
               className="theme-trigger"
@@ -127,11 +130,8 @@ export function Header() {
               ))}
             </div>
           </div>
-          <Link className="nav-contact" to="/contact">
-            Contact ↗
-          </Link>
           <button className="menu-btn" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
-            {menuOpen ? "Close ×" : "Menu +"}
+            {menuOpen ? "Close" : "Menu"}
           </button>
         </div>
       </nav>

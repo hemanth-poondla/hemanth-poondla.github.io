@@ -38,8 +38,13 @@ export function AnimatedRoutes() {
         setPaletteOpen((v) => !v);
       }
     };
+    const onOpen = () => setPaletteOpen(true);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    window.addEventListener("hp:palette", onOpen);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("hp:palette", onOpen);
+    };
   }, []);
 
   // Hash links (/#builds): glide once the page they point at is on screen.
@@ -53,10 +58,13 @@ export function AnimatedRoutes() {
   const t = reduce ? 0 : 1;
   return (
     <>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <Header />
       <main id="top" className="app-main">
         <AnimatePresence mode="wait" initial={false} onExitComplete={onExitComplete}>
           <motion.div
+            id="main"
+            tabIndex={-1}
             key={location.pathname}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.25 * t, ease: EASE } }}

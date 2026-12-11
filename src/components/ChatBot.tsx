@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { X, Send } from "lucide-react";
 
 interface Message {
   role: "user" | "assistant";
@@ -115,24 +115,35 @@ function Avatar({ size = 36 }: { size?: number }) {
 }
 
 export function ChatBot() {
-  const [isOpen, setIsOpen] = useState(() => {
-    const hasBeenClosed = localStorage.getItem("chatbot-closed");
-    const isDesktop = typeof window !== "undefined" && window.innerWidth > 820;
-    // Don't auto-open on mobile (covers the page) or on /contact (competes with the form).
-    const onContact = typeof window !== "undefined" && window.location.pathname.startsWith("/contact");
-    return !hasBeenClosed && isDesktop && !onContact;
-  });
+  const [isOpen, setIsOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // The header's "Ask" button toggles the drawer; there is no floating launcher.
+  useEffect(() => {
+    const toggle = () => setIsOpen((v) => !v);
+    window.addEventListener("hp:ask", toggle);
+    return () => window.removeEventListener("hp:ask", toggle);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.documentElement.dataset.ask = "open";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    panelRef.current?.querySelector<HTMLInputElement>("input")?.focus();
+    return () => {
+      delete document.documentElement.dataset.ask;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "Hi — I'm Hemanth's portfolio assistant. Ask me about his GenAI work, any of his projects, his experience at Temenos — or grab his résumé." },
+    { role: "assistant", content: "Hi, I'm Hemanth's portfolio assistant. Ask about his GenAI work, his projects, his time at Temenos, or grab his résumé." },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const handleClose = () => {
-    setIsOpen(false);
-    localStorage.setItem("chatbot-closed", "true");
-  };
+  const handleClose = () => setIsOpen(false);
 
   const scrollToEnd = useCallback(() => {
     if (scrollRef.current) {
@@ -200,7 +211,7 @@ export function ChatBot() {
   const refuseAttachment = () => {
     setMessages((prev) => [
       ...prev,
-      { role: "assistant", content: "Nice try, mate — no files or screenshots here. Words only.", excluded: true },
+      { role: "assistant", content: "Nice try, but no files or screenshots here. Words only.", excluded: true },
     ]);
   };
 
@@ -225,56 +236,17 @@ export function ChatBot() {
 
   return (
     <>
-      {/* Floating launcher */}
-      <button
-        onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
-        aria-label={isOpen ? "Close assistant" : "Open assistant"}
-        className="chat-fab"
-        style={{
-          position: "fixed",
-          bottom: "max(24px, env(safe-area-inset-bottom))",
-          right: "max(24px, env(safe-area-inset-right))",
-          zIndex: 60,
-          width: 54,
-          height: 54,
-          borderRadius: 0,
-          border: "none",
-          background: isOpen ? "var(--solid)" : "var(--accent)",
-          color: isOpen ? "var(--text)" : "#111310",
-          boxShadow: isOpen ? "var(--shadow)" : "0 16px 40px -12px color-mix(in srgb,var(--accent) 70%,transparent)",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          outline: isOpen ? "1px solid var(--border)" : "none",
-          transition: "transform 0.2s ease",
-        }}
-      >
-        {isOpen ? <X size={22} /> : <MessageCircle size={22} />}
-      </button>
-
       {/* Panel */}
       {isOpen && (
+        <>
+        <div className="ask-scrim" onClick={handleClose} />
         <div
+          ref={panelRef}
           className="chatwin"
+          role="dialog"
+          aria-label="Ask about Hemanth"
           onDragOver={(e) => { if (e.dataTransfer?.types?.includes("Files")) e.preventDefault(); }}
           onDrop={handleDrop}
-          style={{
-            position: "fixed",
-            bottom: "calc(max(24px, env(safe-area-inset-bottom)) + 66px)",
-            right: "max(24px, env(safe-area-inset-right))",
-            zIndex: 60,
-            width: 372,
-            maxWidth: "calc(100vw - 32px)",
-            background: "var(--solid)",
-            border: "1px solid var(--border)",
-            borderRadius: 0,
-            boxShadow: "var(--shadow)",
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-            animation: "fadeUp 0.28s cubic-bezier(0.2,0.7,0.2,1) both",
-          }}
         >
           {/* Header */}
           <div style={{ background: "var(--surface)", borderBottom: "1px solid var(--border)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
@@ -283,9 +255,10 @@ export function ChatBot() {
               <h3 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "-0.03em", margin: 0, color: "var(--text)" }}>Ask about Hemanth</h3>
               <p className="mono" style={{ fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--mute)", margin: "4px 0 0", display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--signal)", animation: "livePulse 2.4s ease-in-out infinite" }} />
-                trained on his real work
+                answers from his real work
               </p>
             </div>
+            <button onClick={handleClose} aria-label="Close" className="ask-close"><X size={18} /></button>
             {/* Always-available résumé, regardless of how the assistant phrases things */}
             <a
               href={RESUME_URL}
@@ -300,7 +273,7 @@ export function ChatBot() {
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} style={{ height: 330, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
             {messages.map((msg, i) => (
               <div key={i} style={{ display: "flex", gap: 8, justifyContent: msg.role === "user" ? "flex-end" : "flex-start" }}>
                 {msg.role === "assistant" && <Avatar size={26} />}
@@ -391,6 +364,7 @@ export function ChatBot() {
             </button>
           </form>
         </div>
+        </>
       )}
     </>
   );

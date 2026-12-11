@@ -1,30 +1,26 @@
 import { Layout } from "@/components/layout/Layout";
 import { TravelMap } from "@/components/TravelMap";
+import { Beyond } from "@/components/home/Beyond";
 import { places, countries } from "@/components/travelPlaces";
 import { useReveal } from "@/hooks/use-reveal";
-import { ChessIcon, CricketIcon, MusicIcon, TravelIcon, BookIcon, TrophyIcon, CrownIcon, StarIcon } from "@/components/icons/LifeIcons";
+import { ChessIcon, CricketIcon, TravelIcon, TrophyIcon, CrownIcon } from "@/components/icons/LifeIcons";
 import profileImage from "@/assets/profile.webp";
 
-const achievements = [
-  { icon: <TrophyIcon />, title: "Rank 1 Performer", desc: "Top rank two consecutive years at Temenos" },
-  { icon: <CrownIcon />, title: "Chess Champion", desc: "Won the office-level competition twice" },
-  { icon: <StarIcon />, title: "HackerRank Stars", desc: "Silver 3★ Problem Solving, 4★ Python" },
+const recognition = [
+  { icon: <TrophyIcon />, title: "Rank 1 performer", desc: "Two years running at Temenos." },
+  { icon: <CrownIcon />, title: "Office chess champion", desc: "Won the competition twice." },
 ];
 
-const interests = [
-  { icon: <ChessIcon />, title: "Chess", desc: "Elite league player. Strategy is my playground." },
-  { icon: <CricketIcon />, title: "Cricket", desc: "Former college captain. Weekend warrior." },
-  { icon: <MusicIcon />, title: "Music", desc: "Diverse genres keep me in the zone." },
-  { icon: <TravelIcon />, title: "Travel", desc: `${places.length} places across ${countries.length} countries.` },
-  { icon: <BookIcon />, title: "Philosophy", desc: "Traditional values, modern perspective." },
+const outside = [
+  { icon: <ChessIcon />, title: "Chess", desc: "I play in a league." },
+  { icon: <CricketIcon />, title: "Cricket", desc: "I captained my college team." },
+  { icon: <TravelIcon />, title: "Travel", desc: `${places.length} places in ${countries.length} countries so far.` },
 ];
 
-const lessons = [
-  { n: "01", text: "Quality over quantity, always." },
-  { n: "02", text: "Stay curious, stay humble." },
-  { n: "03", text: "Family first, everything else follows." },
-  { n: "04", text: "Hard work beats talent when talent doesn't work hard." },
-  { n: "05", text: "Every place has a story. Listen to it." },
+const beliefs = [
+  "Cut documents by rule, not by paragraph, so a retrieved piece still says why it exists.",
+  "A convincing demo and a dependable system are different things. Plan for the wrong answer.",
+  "The person using the tool decides what ships.",
 ];
 
 const About = () => {
@@ -35,16 +31,13 @@ const About = () => {
         <section className="pg-hero reveal">
           <div className="about-hero">
             <div className="about-copy">
-              <div className="eyebrow">About / Hyderabad, India</div>
-              <h1 className="section-title">Reliable first, <span className="orange">clever</span> second.</h1>
+              <div className="eyebrow">About</div>
+              <h1 className="section-title">Reliable first, clever second.</h1>
               <p>
-                I spent six years building banking software — Trade Finance, payments, corporate origination — the kind of systems where a bug doesn't just annoy someone, it moves money the wrong way.
+                I'm an engineer in Hyderabad. I started in banking software, where a bug can move money the wrong way, so I learned to design for failure first.
               </p>
               <p>
-                That taught me something most demos never do: <strong>reliability isn't a feature you bolt on at the end</strong>. You design for the failure cases first. When I started building with LLMs — an AI code-review tool and a RAG docs assistant for my team at Temenos — I brought the same instinct. Ground the model in real data. Verify before you answer. Assume it will be wrong sometimes, and design for that.
-              </p>
-              <p>
-                Five live products later, that's still how I work. Born and raised in Hyderabad, rooted in Indian traditions, and endlessly curious about the world — when I'm not wiring up LLMs you'll find me plotting my next chess move, planning the next trip, or cheering for cricket.
+                I carry that into AI work: ground the model in real data, verify before it answers, and assume it will sometimes be wrong. Away from the keyboard you'll find me at a chess board, on a cricket field, or planning the next trip.
               </p>
             </div>
             <figure className="about-photo" style={{ margin: 0 }}>
@@ -55,35 +48,40 @@ const About = () => {
         </section>
 
         <section className="pg-sec reveal">
-          <div className="pg-head"><div><div className="eyebrow">01 / Recognition</div><h2>Small wins that stuck.</h2></div></div>
-          <div className="cell-grid c3">
-            {achievements.map((a, i) => (
-              <div key={a.title} className="cell"><span className="n">0{i + 1}</span><span className="em">{a.icon}</span><h3>{a.title}</h3><p>{a.desc}</p></div>
-            ))}
+          <div className="about-split">
+            <div>
+              <h2 className="about-h">Recognition</h2>
+              <ul className="fact-list">
+                {recognition.map((a) => (
+                  <li key={a.title}><span className="em">{a.icon}</span><div><h3>{a.title}</h3><p>{a.desc}</p></div></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="about-h">Outside work</h2>
+              <ul className="fact-list">
+                {outside.map((i) => (
+                  <li key={i.title}><span className="em">{i.icon}</span><div><h3>{i.title}</h3><p>{i.desc}</p></div></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
+      </div>
 
-        <section className="pg-sec reveal">
-          <div className="pg-head"><div><div className="eyebrow">02 / Beyond code</div><h2>What keeps me going.</h2></div><p>Life is more than just work.</p></div>
-          <div className="cell-grid c5">
-            {interests.map((i) => (
-              <div key={i.title} className="cell"><span className="em">{i.icon}</span><h3>{i.title}</h3><p>{i.desc}</p></div>
-            ))}
-          </div>
-        </section>
+      <Beyond />
 
+      <div className="wrap">
         <section id="map" className="pg-sec reveal">
-          <div className="pg-head"><div><div className="eyebrow">03 / Places visited</div><h2>The map.</h2></div><p>{places.length} places across {countries.length} countries — home base Hyderabad. Click a marker.</p></div>
+          <div className="pg-head"><div><h2>Where I've been</h2></div><p>{places.length} places in {countries.length} countries. Hyderabad is home. Tap a marker for details.</p></div>
           <div className="map-frame"><TravelMap /></div>
         </section>
 
         <section className="pg-sec reveal">
-          <div className="pg-head"><div><div className="eyebrow">04 / Principles</div><h2>My code of life.</h2></div></div>
-          <div className="lesson-list">
-            {lessons.map((l) => (
-              <div key={l.n} className="lesson"><span>{l.n}</span><p>“{l.text}”</p></div>
-            ))}
-          </div>
+          <div className="pg-head"><div><h2>What I believe about building AI</h2></div></div>
+          <ul className="belief-list">
+            {beliefs.map((b) => <li key={b}>{b}</li>)}
+          </ul>
         </section>
       </div>
     </Layout>

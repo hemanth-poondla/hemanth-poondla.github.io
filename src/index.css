@@ -1,12 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --mono: 'DM Mono', ui-monospace, monospace;
-  --sans: 'Manrope', Inter, system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --sans: 'DM Sans Variable', system-ui, sans-serif;
   --max: 1340px;
   --ease: cubic-bezier(0.22, 0.75, 0.18, 1);
 }
@@ -255,7 +254,7 @@
 
 /* Big square brackets around the stats vector */
 .vec-bracket {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--sans);
   font-size: 34px;
   font-weight: 300;
   color: var(--border-strong);
@@ -329,5 +328,5 @@ svg [role="button"]:focus-visible rect {
   .sec { padding-left: 16px !important; padding-right: 16px !important; }
   /* Too cramped on phones — the filter chips already carry the colour key */
   .map-legend { display: none !important; }
-  .chatwin { width: calc(100vw - 24px) !important; right: 12px !important; bottom: 84px !important; }
+
 }

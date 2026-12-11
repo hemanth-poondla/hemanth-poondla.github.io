@@ -57,6 +57,7 @@ export default function TravelMapInner() {
       center: [72, 15],
       zoom: 2.4,
       attributionControl: { compact: true },
+      cooperativeGestures: window.matchMedia("(pointer: coarse)").matches,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapRef.current = map;
@@ -116,7 +117,7 @@ export default function TravelMapInner() {
           style={{ ...chipBase, border: `1px solid ${country === null ? "var(--accent)" : "var(--border)"}`, background: country === null ? "var(--surface2)" : "transparent", color: country === null ? "var(--text)" : "var(--mute)" }}
         >
           <span style={{ width: 7, height: 7, borderRadius: 999, background: "var(--accent)" }} />
-          All ({places.length})
+          {`All (${places.length})`}
         </button>
         {countries.map((c) => {
           const active = country === c;
@@ -128,7 +129,7 @@ export default function TravelMapInner() {
               style={{ ...chipBase, border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`, background: active ? "var(--surface2)" : "transparent", color: active ? "var(--text)" : "var(--mute)" }}
             >
               <span style={{ width: 7, height: 7, borderRadius: 999, background: countryColors[c] }} />
-              {c} ({places.filter((p) => p.country === c).length})
+              {`${c} (${places.filter((p) => p.country === c).length})`}
             </button>
           );
         })}
@@ -168,7 +169,7 @@ export default function TravelMapInner() {
             <div style={{ flex: 1 }}>
               <p style={{ fontSize: 15.5, fontWeight: 600, margin: 0 }}>{selected.name}</p>
               <p className="mono" style={{ fontSize: 11.5, color: "var(--mute)", margin: "2px 0 0" }}>
-                {selected.isHome ? `${selected.region}, India — born, raised & based here 🏠` : `${selected.region}, ${selected.country}`}
+                {selected.isHome ? `${selected.region}, India. Home.` : `${selected.region}, ${selected.country}`}
               </p>
             </div>
             <button onClick={() => setSelected(null)} aria-label="Close" style={{ cursor: "pointer", border: "1px solid var(--border)", background: "transparent", color: "var(--mute)", width: 30, height: 30, borderRadius: 8, fontSize: 14 }}>×</button>
