@@ -177,3 +177,6 @@
 .fx-rise.d4{animation-delay:.2s}.fx-rise.d5{animation-delay:.28s}.fx-rise.d6{animation-delay:.36s}
 .fx-draw{animation-duration:1.8s;animation-delay:.2s}
 .cell,.lesson,.fx-pola,.fx-card h3{transition-duration:.25s}
+.chat-line{animation:chatLine .35s var(--ease) both;white-space:pre-wrap}
+@keyframes chatLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.chat-line{animation:none}}

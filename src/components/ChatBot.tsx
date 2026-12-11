@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { MessageCircle, X, Send } from "lucide-react";
 
 interface Message {
@@ -6,6 +6,8 @@ interface Message {
   content: string;
   /** Rejected by the Worker — stays in the transcript, never replayed upstream. */
   excluded?: boolean;
+  /** A fresh model reply is shown a line at a time instead of all at once. */
+  fresh?: boolean;
 }
 
 /**
@@ -58,6 +60,40 @@ function RichText({ text }: { text: string }) {
   return <>{nodes}</>;
 }
 
+/** Split a reply into the pieces that appear one by one: its lines, or sentences for one long block. */
+function toLines(text: string): string[] {
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length > 1) return lines;
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [text];
+  return sentences.length > 1 ? sentences : lines;
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Shows a reply one line at a time, each line fading in; calls onTick so the chat stays scrolled to the end. */
+function LineReveal({ text, onTick }: { text: string; onTick: () => void }) {
+  const lines = toLines(text);
+  const [shown, setShown] = useState(prefersReducedMotion() ? lines.length : 1);
+
+  useEffect(() => {
+    onTick();
+    if (shown >= lines.length) return;
+    const t = window.setTimeout(() => setShown((n) => n + 1), 420);
+    return () => window.clearTimeout(t);
+  }, [shown, lines.length, onTick]);
+
+  return (
+    <>
+      {lines.slice(0, shown).map((line, i) => (
+        <div key={i} className="chat-line" style={{ marginTop: i ? 8 : 0 }}>
+          <RichText text={line} />
+        </div>
+      ))}
+    </>
+  );
+}
+
 /** Small HP monogram avatar — branded, not a generic robot. */
 function Avatar({ size = 36 }: { size?: number }) {
   return (
@@ -98,11 +134,13 @@ export function ChatBot() {
     localStorage.setItem("chatbot-closed", "true");
   };
 
-  useEffect(() => {
+  const scrollToEnd = useCallback(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, isLoading]);
+  }, []);
+
+  useEffect(scrollToEnd, [messages, isLoading, scrollToEnd]);
 
   const send = async (text: string) => {
     const userMessage = text.trim();
@@ -146,7 +184,7 @@ export function ChatBot() {
         return;
       }
 
-      setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: data.reply, fresh: true }]);
     } catch (error) {
       console.error("Chat error:", error);
       setMessages((prev) => [
@@ -279,7 +317,7 @@ export function ChatBot() {
                     borderLeft: msg.role === "assistant" ? "2px solid var(--accent)" : "none",
                   }}
                 >
-                  {msg.role === "assistant" ? <RichText text={msg.content} /> : msg.content}
+                  {msg.role === "assistant" ? (msg.fresh ? <LineReveal text={msg.content} onTick={scrollToEnd} /> : <RichText text={msg.content} />) : msg.content}
                 </div>
               </div>
             ))}

@@ -51,7 +51,7 @@
     --bg: #eee9dd; --bg2: #e3ded1; --panel: #f5f1e8; --panel2: #e8e1d3;
     --line: rgba(28, 34, 27, 0.13); --line2: rgba(28, 34, 27, 0.25);
     --ink: #20251d; --muted: #687062; --sdim: #858879;
-    --orange: #d94f2c; --acid: #b9d34e;
+    --orange: #d94f2c; --acid: #d94f2c;
 
     --surface: rgba(28, 34, 27, 0.03); --surface2: rgba(28, 34, 27, 0.06);
     --solid: #f5f1e8; --border: rgba(28, 34, 27, 0.13); --border-strong: rgba(217, 79, 44, 0.45);
