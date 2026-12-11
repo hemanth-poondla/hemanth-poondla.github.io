@@ -63,6 +63,7 @@ export function Footer() {
                 {item.name}
               </Link>
             ))}
+            <a href="/resume.pdf" download="Hemanth_Poondla_Resume.pdf" className="mono" style={{ fontSize: 12.5, color: "var(--mute)" }}>résumé</a>
           </nav>
           <span style={{ width: 1, height: 16, background: "var(--border)" }} aria-hidden="true" />
           <div style={{ display: "flex", gap: 10 }}>

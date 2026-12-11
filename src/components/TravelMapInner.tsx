@@ -53,7 +53,7 @@ export default function TravelMapInner() {
     if (!containerRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: STYLES[theme],
+      style: STYLES[theme === "paper" ? "light" : "dark"],
       center: [72, 15],
       zoom: 2.4,
       attributionControl: { compact: true },
@@ -71,7 +71,7 @@ export default function TravelMapInner() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    map.setStyle(STYLES[theme]);
+    map.setStyle(STYLES[theme === "paper" ? "light" : "dark"]);
   }, [theme]);
 
   // (Re)draw markers for the current filter — also re-runs after a style swap

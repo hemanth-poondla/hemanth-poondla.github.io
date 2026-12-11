@@ -1,22 +1,28 @@
 import { Layout } from "@/components/layout/Layout";
 import { Hero } from "@/components/home/Hero";
-import { SystemsTabs } from "@/components/home/SystemsTabs";
-import { Products } from "@/components/home/Products";
-import { Roadmap } from "@/components/home/Roadmap";
-import { AboutStrip } from "@/components/home/AboutStrip";
-import { Travel } from "@/components/home/Travel";
+import { Journey } from "@/components/home/Journey";
+import { Builds } from "@/components/home/Builds";
+import { LabNotes } from "@/components/home/LabNotes";
+import { Trajectory } from "@/components/home/Trajectory";
+import { Proof } from "@/components/home/Proof";
+import { Beyond } from "@/components/home/Beyond";
 import { Cta } from "@/components/home/Cta";
+import { useReveal } from "@/hooks/use-reveal";
 
-const Index = () => (
-  <Layout secondaryGlow>
-    <Hero />
-    <SystemsTabs />
-    <Products />
-    <Roadmap />
-    <AboutStrip />
-    <Travel />
-    <Cta />
-  </Layout>
-);
+const Index = () => {
+  useReveal();
+  return (
+    <Layout bare>
+      <Hero />
+      <Journey />
+      <Builds />
+      <LabNotes />
+      <Trajectory />
+      <Proof />
+      <Beyond />
+      <Cta />
+    </Layout>
+  );
+};
 
 export default Index;

@@ -1,184 +1,150 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useTheme } from "@/contexts/ThemeContext";
+import { THEMES, useTheme } from "@/contexts/ThemeContext";
+import { onScroll } from "@/components/SmoothScroll";
 
 const navItems = [
-  { name: "home", path: "/" },
-  { name: "about", path: "/about" },
-  { name: "work", path: "/work" },
-  { name: "projects", path: "/projects" },
+  { name: "The route", to: "/#journey", section: "journey" },
+  { name: "Things I make", to: "/#builds", section: "builds" },
+  { name: "Work", to: "/work", section: "" },
+  { name: "Projects", to: "/projects", section: "" },
+  { name: "About", to: "/about", section: "" },
 ];
 
-function SunIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-    </svg>
-  );
-}
+const swatch: Record<string, string> = {
+  graphite: "swatch-graphite",
+  paper: "swatch-paper",
+  terminal: "swatch-terminal",
+};
 
-function MoonIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-    </svg>
-  );
-}
-
-export function Header() {
-  const { theme, toggle } = useTheme();
-  const location = useLocation();
+export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
+  const { theme, setTheme } = useTheme();
+  const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [section, setSection] = useState("");
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  // Page progress: a transform on one element, fed by the shared scroll stream.
+  useEffect(
+    () =>
+      onScroll(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      }),
+    [],
+  );
+
+  // Which home section is on screen (only meaningful on "/").
+  useEffect(() => {
+    if (pathname !== "/") {
+      setSection("");
+      return;
+    }
+    const ids = ["journey", "builds", "lab", "trajectory", "proof", "beyond"];
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!themeOpen) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !pickerRef.current?.contains(e.target as Node)) setThemeOpen(false);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [themeOpen]);
+
+  useEffect(() => setMenuOpen(false), [pathname, hash]);
+
+  const isActive = (item: (typeof navItems)[number]) =>
+    item.section ? pathname === "/" && section === item.section : pathname === item.to;
+  const current = THEMES.find((t) => t.id === theme)!;
 
   return (
-    <header style={{ position: "sticky", top: 18, zIndex: 50, display: "flex", justifyContent: "center", padding: "0 20px" }}>
-      <div
-        className="nav-pill"
-        style={{
-          position: "relative",
-          display: "flex",
-          alignItems: "center",
-          gap: 22,
-          background: "var(--header)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          border: "1px solid var(--border)",
-          borderRadius: 999,
-          padding: "9px 10px 9px 20px",
-          boxShadow: "var(--shadow)",
-          maxWidth: "100%",
-        }}
-      >
-        <Link to="/" style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0, flexShrink: 1 }} onClick={() => setMenuOpen(false)}>
-          <span style={{ width: 8, height: 8, borderRadius: 999, background: "var(--signal)", flexShrink: 0, animation: "livePulse 2.4s ease-in-out infinite" }} />
-          <span className="mono" style={{ fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>hemanth.poondla</span>
+    <header className="topbar">
+      <div className="progress" aria-hidden="true">
+        <span ref={progressRef} style={{ width: "100%", transform: "scaleX(0)", transformOrigin: "left" }} />
+      </div>
+      <nav className="nav" aria-label="Main navigation">
+        <Link className="brand" to="/" aria-label="Hemanth Poondla home">
+          <span className="brand-mark">HP.</span>
+          <span>
+            <span className="brand-name">Hemanth Poondla</span>
+            <span className="brand-sub">Developer · builder · forever curious</span>
+          </span>
         </Link>
-
-        <nav className="nav-links" style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div className={"hp-nav-links" + (menuOpen ? " mobile-open" : "")} id="navLinks">
           {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="mono"
-              style={{ fontSize: 12.5, color: location.pathname === item.path ? "var(--text)" : "var(--mute)" }}
-            >
+            <Link key={item.to} to={item.to} className={isActive(item) ? "active" : ""} aria-current={isActive(item) ? "page" : undefined}>
               {item.name}
             </Link>
           ))}
-        </nav>
-
-        <button
-          onClick={toggle}
-          title="Toggle theme"
-          aria-label="Toggle theme"
-          className="nav-theme-btn"
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 999,
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            color: "var(--text)",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 0,
-            flexShrink: 0,
-          }}
-        >
-          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-        </button>
-
-        <Link
-          to="/contact"
-          style={{ fontSize: 13, fontWeight: 600, background: "var(--accent)", color: "#fff", padding: "9px 18px", borderRadius: 999, flexShrink: 0, whiteSpace: "nowrap" }}
-        >
-          Connect
-        </Link>
-
-        {/* Mobile hamburger */}
-        <button
-          className="nav-burger"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Menu"
-          aria-expanded={menuOpen}
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 999,
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            color: "var(--text)",
-            cursor: "pointer",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 0,
-            flexShrink: 0,
-          }}
-        >
-          {menuOpen ? (
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6 6 18M6 6l12 12" /></svg>
-          ) : (
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18" /></svg>
-          )}
-        </button>
-
-        {/* Mobile menu panel */}
-        {menuOpen && (
-          <div
-            style={{
-              position: "absolute",
-              top: "calc(100% + 10px)",
-              left: 0,
-              right: 0,
-              background: "var(--solid)",
-              border: "1px solid var(--border)",
-              borderRadius: 18,
-              boxShadow: "var(--shadow)",
-              padding: 10,
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-            }}
-          >
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setMenuOpen(false)}
-                className="mono"
-                style={{
-                  fontSize: 14,
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  color: location.pathname === item.path ? "var(--text)" : "var(--mute)",
-                  background: location.pathname === item.path ? "var(--surface2)" : "transparent",
-                }}
-              >
-                {item.name}
-              </Link>
-            ))}
+        </div>
+        <div className="nav-right">
+          <div className={"theme-picker" + (themeOpen ? " open" : "")} ref={pickerRef}>
             <button
-              onClick={toggle}
-              className="mono"
-              style={{
-                display: "flex", alignItems: "center", justifyContent: "space-between",
-                fontSize: 14, padding: "11px 14px", borderRadius: 12, border: "none",
-                background: "transparent", color: "var(--mute)", cursor: "pointer",
-                marginTop: 4, borderTop: "1px solid var(--border)",
+              className="theme-trigger"
+              aria-haspopup="true"
+              aria-expanded={themeOpen}
+              aria-label="Choose colour theme"
+              onClick={(e) => {
+                e.stopPropagation();
+                setThemeOpen((v) => !v);
               }}
             >
-              <span>theme</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "var(--text)" }}>
-                {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-                {theme === "dark" ? "light" : "dark"}
-              </span>
+              <span className="theme-orbit">◐</span>
+              <span className="theme-trigger-label">Theme</span>
+              <b>{current.name}</b>
+              <span className="theme-chevron">⌄</span>
             </button>
+            <div className="theme-menu" role="group" aria-label="Colour themes">
+              {THEMES.map((t) => (
+                <button
+                  key={t.id}
+                  className={"theme-option" + (t.id === theme ? " active" : "")}
+                  aria-pressed={t.id === theme}
+                  onClick={() => {
+                    setTheme(t.id);
+                    setThemeOpen(false);
+                  }}
+                >
+                  <i className={"theme-swatch " + swatch[t.id]} />
+                  <span>
+                    <b>{t.name}</b>
+                    <small>{t.note}</small>
+                  </span>
+                  <span className="theme-check">✓</span>
+                </button>
+              ))}
+            </div>
           </div>
-        )}
-      </div>
+          <button className="palette-btn" onClick={onOpenPalette} aria-label="Open the jump menu (Ctrl or Command K)">
+            ⌘K
+          </button>
+          <span className="nav-status">
+            <i></i> Always up for a good problem
+          </span>
+          <Link className="nav-contact" to="/contact">
+            Start a conversation ↗
+          </Link>
+          <button className="menu-btn" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+            {menuOpen ? "Close ×" : "Menu +"}
+          </button>
+        </div>
+      </nav>
     </header>
   );
 }

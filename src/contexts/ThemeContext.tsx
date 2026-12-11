@@ -1,39 +1,47 @@
 import { createContext, useContext, useState, useCallback, ReactNode } from "react";
 
-type Theme = "dark" | "light";
+export type Theme = "graphite" | "paper" | "terminal";
+
+export const THEMES: { id: Theme; name: string; note: string; color: string }[] = [
+  { id: "graphite", name: "Graphite", note: "Dark, warm and understated", color: "#111310" },
+  { id: "paper", name: "Paper", note: "Warm, calm and editorial", color: "#eee9dd" },
+  { id: "terminal", name: "Terminal", note: "Deep green with soft highlights", color: "#071812" },
+];
 
 interface ThemeContextValue {
   theme: Theme;
-  toggle: () => void;
   setTheme: (t: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+/** Accepts the three current ids plus the old "dark"/"light" values saved by earlier versions. */
+function normalise(value: string | null | undefined): Theme {
+  if (value === "paper" || value === "light") return "paper";
+  if (value === "terminal") return "terminal";
+  return "graphite";
+}
+
 function readInitialTheme(): Theme {
-  if (typeof document !== "undefined") {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") return attr;
-    try {
-      const stored = localStorage.getItem("hp-theme");
-      if (stored === "light" || stored === "dark") return stored;
-    } catch (e) {
-      /* ignore */
-    }
+  if (typeof document === "undefined") return "graphite";
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr) return normalise(attr);
+  try {
+    return normalise(localStorage.getItem("hp-theme"));
+  } catch (e) {
+    return "graphite";
   }
-  return "light";
 }
 
 function apply(theme: Theme) {
-  try {
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {
-    /* ignore */
-  }
+  document.documentElement.setAttribute("data-theme", theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const t = THEMES.find((x) => x.id === theme);
+  if (meta && t) meta.setAttribute("content", t.color);
   try {
     localStorage.setItem("hp-theme", theme);
   } catch (e) {
-    /* ignore */
+    /* storage unavailable */
   }
 }
 
@@ -45,19 +53,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState(t);
   }, []);
 
-  const toggle = useCallback(() => {
-    setThemeState((prev) => {
-      const next: Theme = prev === "dark" ? "light" : "dark";
-      apply(next);
-      return next;
-    });
-  }, []);
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggle, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { AnimatedRoutes } from "./components/AnimatedRoutes";
 import { ChatBot } from "./components/ChatBot";
+import { SmoothScroll } from "./components/SmoothScroll";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +17,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <SmoothScroll />
           <AnimatedRoutes />
           <ChatBot />
         </BrowserRouter>

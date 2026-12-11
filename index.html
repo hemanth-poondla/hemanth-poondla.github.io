@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       (function () {
+        var theme = "graphite";
         try {
           var t = localStorage.getItem("hp-theme");
-          document.documentElement.setAttribute("data-theme", t === "light" || t === "dark" ? t : "light");
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
+          if (t === "paper" || t === "light") theme = "paper";
+          else if (t === "terminal") theme = "terminal";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -20,6 +21,7 @@
     <meta name="keywords" content="ai engineer, genai engineer, generative ai, rag, langchain, llm, applied ml, openai api, mcp, model context protocol, mcp server, python, react, typescript" />
     <link rel="canonical" href="https://hemanth-poondla.github.io/" />
 
+    <meta name="theme-color" content="#111310" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
