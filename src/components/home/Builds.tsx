@@ -117,7 +117,7 @@ export function Builds() {
         <div className="fx-bhead reveal">
           <div>
             <p className="fx-label fx-eyebrow">Products</p>
-            <h2 className="fx-h2">Five products,<br />five problems.</h2>
+            <h2 className="fx-h2">Five products I built<br />and run myself.</h2>
           </div>
           <div className="fx-bside">
             <p>Each one started with something that annoyed me: messy inboxes, shared expenses, scattered travel notes, group plans and a crowded wardrobe.</p>

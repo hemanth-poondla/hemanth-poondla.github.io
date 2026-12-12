@@ -7,7 +7,7 @@ const JourneyMarkup = memo(function JourneyMarkup() {
     <>
 <section className="journey" id="journey">
   <div className="wrap">
-    <div className="journey-intro reveal"><div><div className="eyebrow">How the code-review tool works</div><h2 className="section-title">A code change goes in.<br />Findings come out.</h2></div><p>I build two internal AI tools at Temenos: a RAG assistant over team documents and an AI code reviewer. Follow one sanitised pagination change from pull request to review note.</p></div>
+    <div className="journey-intro reveal"><div><div className="eyebrow">How the code-review tool works</div><h2 className="section-title">One pull request,<br />followed to the review.</h2></div><p>I build two internal AI tools at Temenos: a RAG assistant over team documents and an AI code reviewer. Follow one sanitised pagination change from pull request to review note.</p></div>
     <div className="journey-grid">
       <aside className="route-sticky" aria-label="Live RAG pipeline animation">
         <div className="monitor-top"><span><i className="monitor-dot"></i> Code review</span><span className="monitor-live">Sanitised example</span></div>
@@ -36,7 +36,7 @@ const JourneyMarkup = memo(function JourneyMarkup() {
                   </div>
                   <div className="pr-window-foot"><span>SUPPLY CHAIN FINANCE / ADMIN CONSOLE</span><span>CHANGE SET 01 OF 01</span></div>
                 </div>
-                <div className="film-caption">A small controller change can touch more rules than the diff shows.</div>
+                <div className="film-caption">A short diff, with four team rules behind it.</div>
               </section>
 
               <section className="film-scene" data-film-scene="1" aria-hidden="true">
@@ -67,7 +67,7 @@ const JourneyMarkup = memo(function JourneyMarkup() {
 
               <section className="film-scene" data-film-scene="3" aria-hidden="true">
                 <div className="vector-board">
-                  <div className="vector-copy"><span className="vector-overline">SEMANTIC REPRESENTATION</span><b>Meaning gets an address.</b><p>The four pagination rules become searchable vectors, while their source and version stay attached.</p><div className="vector-ids"><span>RULE_001</span><span>RULE_002</span><span>API_014</span></div></div>
+                  <div className="vector-copy"><span className="vector-overline">SEMANTIC REPRESENTATION</span><b>Rules become searchable.</b><p>The four pagination rules become searchable vectors, while their source and version stay attached.</p><div className="vector-ids"><span>RULE_001</span><span>RULE_002</span><span>API_014</span></div></div>
                   <div className="vector-visual"><div className="vector-orbit orbit-one"></div><div className="vector-orbit orbit-two"></div><div className="vector-dots" id="vectorDots"></div><div className="vector-cylinder"><i></i><i></i><i></i><b>TEAM MEMORY</b><small>VECTOR INDEX</small></div><div className="vector-index-tag">4 SOURCES STORED</div></div>
                 </div>
                 <div className="film-caption">Search by what a rule means, not only by the words it happens to contain.</div>
@@ -99,7 +99,7 @@ const JourneyMarkup = memo(function JourneyMarkup() {
                   <div className="result-checks"><div><i>01</i><b>Filter changes reset the primary page offset.</b><span>[ TEAM RULE ]</span></div><div><i>02</i><b>serverFilter follows the active search value.</b><span>[ CONTROLLER PATTERN ]</span></div><div><i>03</i><b>Totals come from the API response.</b><span>[ API CONTRACT ]</span></div><div><i>04</i><b>Nested accounts stay UI-only when already returned.</b><span>[ RESPONSE SHAPE ]</span></div></div>
                   <div className="result-footer"><span>Evidence attached · no auto-approval</span><b>YOU DECIDE WHAT SHIPS ↗</b></div>
                 </div>
-                <div className="film-caption">A useful review explains what to check, shows where it came from, and leaves the decision with the developer.</div>
+                <div className="film-caption">Each finding says what to check and where the rule came from. The developer decides.</div>
               </section>
             </div>
             <div className="film-foot"><span>SCROLL TO FOLLOW THE CHANGE</span><span id="filmFootNote">FROM PULL REQUEST TO REVIEW</span></div>
@@ -115,10 +115,10 @@ const JourneyMarkup = memo(function JourneyMarkup() {
       </aside>
       <div className="stage-list" id="stageList">
         <article className="stage-step active" data-stage="0">
-          <div className="stage-top"><span className="stage-no">The starting point</span><span className="stage-state">1 of 7</span></div><h3>Years of learning <span>where systems break.</span></h3><p>Trade Finance, Payments and Corporate Origination at Temenos taught me to respect API contracts, edge cases, permissions and what a wrong answer costs. Those habits come with me into every AI tool I build.</p><div className="stage-tags"><span>API contracts</span><span>Edge cases</span><span>Permissions</span></div><Link className="stage-link" to="/work">My work at Temenos ↗</Link>
+          <div className="stage-top"><span className="stage-no">The starting point</span><span className="stage-state">1 of 7</span></div><h3>Years of learning <span>where systems break.</span></h3><p>Trade Finance, Payments and Corporate Origination at Temenos taught me to respect API contracts, edge cases, permissions and what a wrong answer costs. Those habits come with me into every AI tool I build.</p><Link className="stage-link" to="/work">My work at Temenos ↗</Link>
         </article>
         <article className="stage-step" data-stage="1">
-          <div className="stage-top"><span className="stage-no">Read the change</span><span className="stage-state">2 of 7</span></div><h3>The assistant reads the change <span>and its context.</span></h3><p>My internal code-review tool takes a pull-request diff. Team documentation, API contracts and approved implementation patterns supply the context around it.</p><div className="stage-tags"><span>PR diff</span><span>Team docs</span><span>API contract</span></div>
+          <div className="stage-top"><span className="stage-no">Read the change</span><span className="stage-state">2 of 7</span></div><h3>The assistant reads the change <span>and its context.</span></h3><p>My internal code-review tool takes a pull-request diff. Team documentation, API contracts and approved implementation patterns supply the context around it.</p>
           <details className="contract-details"><summary>See the request shape: getCustomerAccounts</summary><pre><code>{String.raw`getCustomerAccounts({
   userId, legalEntityId, searchText,
   pageOffset, pageSize, sortAs, orderBy,
@@ -128,19 +128,19 @@ const JourneyMarkup = memo(function JourneyMarkup() {
           <div className="stage-proof">A sanitised example. No company source code, customer data or internal documents appear here.</div><Link className="stage-link" to="/projects">The tools I build ↗</Link>
         </article>
         <article className="stage-step" data-stage="2">
-          <div className="stage-top"><span className="stage-no">Split the rules</span><span className="stage-state">3 of 7</span></div><h3>Keep each rule with <span>the reason it exists.</span></h3><p>Team knowledge is split into pieces that carry one instruction and its context: when to reset a page offset, how search state maps to server filters, where totals come from, and which state belongs only to the UI.</p><div className="stage-tags"><span>Chunking</span><span>Source metadata</span><span>Versioning</span></div><div className="stage-proof">Searching "pagination" returns any sentence with the word. Searching a well-cut rule returns the convention that applies to this controller.</div>
+          <div className="stage-top"><span className="stage-no">Split the rules</span><span className="stage-state">3 of 7</span></div><h3>Keep each rule with <span>the reason it exists.</span></h3><p>Team knowledge is split into pieces that carry one instruction and its context: when to reset a page offset, how search state maps to server filters, where totals come from, and which state belongs only to the UI.</p><div className="stage-proof">Searching "pagination" returns any sentence with the word. Searching a well-cut rule returns the convention that applies to this controller.</div>
         </article>
         <article className="stage-step" data-stage="3">
-          <div className="stage-top"><span className="stage-no">Index them</span><span className="stage-state">4 of 7</span></div><h3>Give every piece <span>an address.</span></h3><p>Embeddings let the system search by meaning, and metadata keeps each piece tied to its source. I used the same idea with Supabase, Postgres and pgvector (HNSW) for semantic search in Wardrobe.</p><div className="stage-tags"><span>Embeddings</span><span>pgvector / HNSW</span><span>Source references</span></div><div className="stage-proof">The storage behind the internal assistant stays private. Wardrobe is where you can see the pgvector side.</div><Link className="stage-link" to="/projects">See Wardrobe ↗</Link>
+          <div className="stage-top"><span className="stage-no">Index them</span><span className="stage-state">4 of 7</span></div><h3>Store each rule <span>with its source.</span></h3><p>Each rule is embedded and stored with its source and version. Wardrobe uses the same setup, on Supabase, Postgres and pgvector with an HNSW index.</p><div className="stage-proof">The storage behind the internal assistant stays private. Wardrobe is where you can see the pgvector side.</div><Link className="stage-link" to="/projects">See Wardrobe ↗</Link>
         </article>
         <article className="stage-step" data-stage="4">
-          <div className="stage-top"><span className="stage-no">Retrieve</span><span className="stage-state">5 of 7</span></div><h3>Find the convention <span>that applies.</span></h3><p>The question is specific: does this controller change keep the team's server-side pagination pattern? Retrieval returns the few rules and contracts that bear on it: reset the offset, sync serverFilter, take totals from the response, keep row expansion UI-only.</p><div className="stage-tags"><span>Top-K</span><span>Metadata filters</span><span>Reranking</span></div><div className="stage-proof">The assistant gets the handful of references that explain this change, and nothing else.</div>
+          <div className="stage-top"><span className="stage-no">Retrieve</span><span className="stage-state">5 of 7</span></div><h3>Find the convention <span>that applies.</span></h3><p>The question is specific: does this controller change keep the team's server-side pagination pattern? Retrieval returns the few rules and contracts that bear on it: reset the offset, sync serverFilter, take totals from the response, keep row expansion UI-only.</p><div className="stage-proof">The assistant gets the handful of references that explain this change, and nothing else.</div>
         </article>
         <article className="stage-step" data-stage="5">
-          <div className="stage-top"><span className="stage-no">Review</span><span className="stage-state">6 of 7</span></div><h3>The model checks <span>the work.</span></h3><p>The assistant compares the diff with the retrieved guidance and the API contract. I use the same pattern in my MCP builds: the model reasons over context, then calls defined tools to move a workflow forward.</p><div className="stage-tags"><span>LLM reasoning</span><span>MCP</span><span>Tool calls</span></div><Link className="stage-link" to="/projects">The MCP and agent builds ↗</Link>
+          <div className="stage-top"><span className="stage-no">Review</span><span className="stage-state">6 of 7</span></div><h3>The model compares <span>diff and rules.</span></h3><p>The assistant compares the diff with the retrieved guidance and the API contract. I use the same pattern in my MCP builds: the model reasons over context, then calls defined tools to move a workflow forward.</p><Link className="stage-link" to="/projects">The MCP and agent builds ↗</Link>
         </article>
         <article className="stage-step" data-stage="6">
-          <div className="stage-top"><span className="stage-no">The result</span><span className="stage-state">7 of 7</span></div><h3>A finding you can <span>check.</span></h3><p>Each result is a short finding, the reason it matters, and the team reference behind it. A developer reads it, checks the code and decides what ships. Nothing is auto-approved.</p><div className="stage-tags"><span>Source-linked</span><span>Human review</span></div><Link className="stage-link" to="/contact">Work with me ↗</Link>
+          <div className="stage-top"><span className="stage-no">The result</span><span className="stage-state">7 of 7</span></div><h3>A finding you can <span>check.</span></h3><p>Each result is a short finding, the reason it matters, and the team reference behind it. A developer reads it, checks the code and decides what ships. Nothing is auto-approved.</p><Link className="stage-link" to="/contact">Work with me ↗</Link>
         </article>
       </div>
     </div>

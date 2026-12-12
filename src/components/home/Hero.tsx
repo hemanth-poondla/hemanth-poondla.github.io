@@ -28,11 +28,11 @@ export function Hero() {
           <div>
             <p className="fx-label fx-rise" style={{ animationDelay: ".08s" }}>Hemanth Poondla · Hyderabad</p>
             <h1 className="fx-h1">
-              <span className="fx-mask"><span className="fx-line d1">I like making</span></span>
-              <span className="fx-mask"><span className="fx-line d2">complicated</span></span>
-              <span className="fx-mask"><span className="fx-line d3">things work.</span></span>
+              <span className="fx-mask"><span className="fx-line d1">I build AI</span></span>
+              <span className="fx-mask"><span className="fx-line d2">for banking</span></span>
+              <span className="fx-mask"><span className="fx-line d3">teams.</span></span>
             </h1>
-            <p className="fx-lead fx-rise d4">I spent six years on banking software at Temenos, where small details matter. Now I build AI tools, including a code-review assistant at work and a few products of my own.</p>
+            <p className="fx-lead fx-rise d4">Six years in Trade Finance and Payments at Temenos. I now build an AI code reviewer and a document assistant there, and ship my own products on the side.</p>
             <div className="fx-cta fx-rise d5">
               <a className="fx-btn p" href="#journey">See how the code-review tool works</a>
               <a className="fx-btn s" href="#builds">My products</a>
@@ -41,10 +41,6 @@ export function Hero() {
           <HeroArt />
         </div>
       </section>
-      <div className="ticker" aria-label="Technologies"><div className="ticker-track">
-        <div className="ticker-group"><b>Temenos</b><i>✳</i> LANGCHAIN <i>✳</i> LANGGRAPH <i>✳</i> RAG <i>✳</i> MCP <i>✳</i> PINECONE <i>✳</i> PGVECTOR <i>✳</i> PYTORCH <i>✳</i> FASTAPI <i>✳</i> OPENAI <i>✳</i> ENTERPRISE BANKING <i>✳</i> AI CODE REVIEW <i>✳</i></div>
-        <div className="ticker-group" aria-hidden="true"><b>Temenos</b><i>✳</i> LANGCHAIN <i>✳</i> LANGGRAPH <i>✳</i> RAG <i>✳</i> MCP <i>✳</i> PINECONE <i>✳</i> PGVECTOR <i>✳</i> PYTORCH <i>✳</i> FASTAPI <i>✳</i> OPENAI <i>✳</i> ENTERPRISE BANKING <i>✳</i> AI CODE REVIEW <i>✳</i></div>
-      </div></div>
     </>
   );
 }
